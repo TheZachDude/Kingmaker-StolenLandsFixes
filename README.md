@@ -115,6 +115,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Vanilla Behavior (`2.1.7b`):** While base classes are listed alphabetically in Character Creation and Level-Up, prestige classes appear in an arbitrary order (*Arcane Trickster*, *Stalwart Defender*, *Eldritch Knight*, *Dragon Disciple*, *Mystic Theurge*, *Duelist*, *Aldori Swordlord*).
 * **Improvement:** Sorts a UI-only copy of the class list alphabetically within each group—keeping base classes above prestige classes—for both PC and controller interfaces (including modded classes). `ProgressionRoot.CharacterClasses` is never permanently mutated, preserving index-based lookups such as *Beneath the Stolen Lands* boons.
 
+### Race List — Alphabetical Sorting (PC & Controller UI)
+* **Category:** Quality of Life *(opt-out; active immediately)*
+* **Affected UI Methods:**
+  * PC UI: `CharBPhaseRace.m_RacesCollection` (getter)
+  * Controller UI: `CharGenRacePhaseVM` constructor, `CharGenRacePhaseVM.GetRaceSelectorVm`, `CharGenRacePhaseVM.SelectRace`
+* **Vanilla Behavior (`2.1.7b`):** Playable races are listed in a non-alphabetical order in Character Creation (*Human*, *Elf*, *Dwarf*, *Gnome*, *Halfling*, *Half-Elf*, *Half-Orc*, *Aasimar*, *Tiefling*).
+* **Improvement:** Sorts a UI-only copy of playable races alphabetically (*Aasimar* through *Tiefling*, including modded races) for both PC and controller interfaces. Available DLC races are kept grouped first so controller index lookups remain aligned, and `ProgressionRoot.CharacterRaces` is never permanently mutated—preserving vanilla engine lookups such as `UnitCustomizationVariation.Default` and `UnitEntityView.GetSpeedAnimationCoeff`.
+
 ---
 
 ## Configuration (`Ctrl + F10`)
@@ -127,6 +135,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |
+| **Race List: sort playable races alphabetically (PC & controller UI)** | Sorts playable races alphabetically in Character Creation | No *(reload if UI was already opened)* |
 | **Stalwart Defender (Increased Damage Reduction): apply bonus DR only during Defensive Stance** | Restricts the extra DR from *Increased Damage Reduction* (`+1/—` per rank) to active *Defensive Stance* in both combat and the character sheet | No |
 | **Stalwart Defender (Internal Fortitude): grant Sickened/Nauseated immunity only during Defensive Stance** | Restricts *Sickened* and *Nauseated* immunities from *Internal Fortitude* to active *Defensive Stance* | Yes |
 | **Enable verbose logging in the UMM console** | Outputs diagnostic information in the Unity Mod Manager log | No |

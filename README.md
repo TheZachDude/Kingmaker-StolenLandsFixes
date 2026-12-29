@@ -40,6 +40,16 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### 8. Animate Dead — Missing `Summoning` Spell Descriptor
+* **Category:** Item, Class & Spell Fixes *(game restart required)*
+* **Affected Blueprints:**
+  * *Animate Dead* — `AnimateDead` (`4b76d32feb089ad4499c3a1ce8e1ac27`)
+  * *Animate Dead (Jaethal)* — `UndeadSummonAnimate` (`4c1556984f24e5c4282c6fcda832b7b2`)
+* **Vanilla Bug (`2.1.7b`):** Both playable versions of *Animate Dead* only carry the `Evil` descriptor on their `SpellDescriptorComponent` and omit `Summoning`, preventing summon-enhancing items and effects (such as the *Ring of Enhanced Summons*) from applying to the raised undead.
+* **Fix:** Adds `SpellDescriptor.Summoning` to the existing `SpellDescriptorComponent` on both blueprints at load time (`Evil` -> `Summoning, Evil`). No custom GUIDs are added (save-safe).
+
+---
+
 ### 2. Archery Bracers — Competence Bonus Type on Bow Attack Rolls
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**
@@ -81,6 +91,17 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * `DuranceFeature` (`f2e4e8803d5219745b56f3922b4d7b17`)
 * **Vanilla Bug (`2.1.7b`):** `DuranceEnchantment` mistakenly uses the display name `Deterrence` in the weapon's *Qualities* section, even though its actual effect (`DuranceFeature`) grants immunity to the *Shaken* and *Sickened* conditions rather than the *Deterrence* weapon trait.
 * **Fix:** Adds a Harmony Getter Postfix on `BlueprintItemEnchantment.Name` to rename `DuranceEnchantment` from `"Deterrence"` to `"Durance"` when enabled.
+
+---
+
+### 9. Create Undead — Missing `Summoning` Spell Descriptor
+* **Category:** Item, Class & Spell Fixes *(game restart required)*
+* **Affected Blueprints:**
+  * *Create Undead* — `CreateUndeadBase` (`76a11b460be25e44ca85904d6806e5a3`)
+  * *Create Undead (Graveknight)* — `CreateUndeadGraveknight` (`9b75cb3bd3108a24c81329a3734f2248`)
+  * *Create Undead (Guardian Armor)* — `CreateUndeadLivingArmor` (`43a1ea314c59c4a4eb2c193a1e17b805`)
+* **Vanilla Bug (`2.1.7b`):** The base *Create Undead* spell and both of its variants only carry the `Evil` descriptor and omit `Summoning`, preventing summon-enhancing items and effects (such as the *Ring of Enhanced Summons*) from applying to the summoned undead.
+* **Fix:** Adds `SpellDescriptor.Summoning` to the existing `SpellDescriptorComponent` on the base spell and both variants at load time (`Evil` -> `Summoning, Evil`). No custom GUIDs are added (save-safe).
 
 ---
 
@@ -130,8 +151,10 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | Option | Effect | Requires Restart |
 | :--- | :--- | :---: |
 | **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` Disabled by default | No |
+| **Animate Dead: add missing Summoning descriptor (standard & Jaethal)** | Adds the `Summoning` spell descriptor to *Animate Dead* and Jaethal's variant so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
+| **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |

@@ -31,12 +31,12 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 ---
 ## Registry of Fixes
 
-### 1. Amethyst Ring — Mistaken "Garnet Ring" Display Name
+### 1. Amethyst Ring — Mistaken "Garnet Ring" Display Name (Disabled by default)
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Item & Blueprint:**
   * *Amethyst Ring* — `AmethystEncrustedRing` (`3cfeae23012c8b9488b5b36d51ee4a8d`)
 * **Vanilla Bug (`2.1.7b`):** `AmethystEncrustedRing` mistakenly displays as `"Garnet Ring"` in-game instead of `"Amethyst Ring"`.
-* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Name` to return `"Amethyst Ring"` for this blueprint when enabled.
+* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Name` to return `"Amethyst Ring"` for this blueprint when enabled. I didn't realized the fix was already provided in *Kingmaker Bugfixes*. I kept it here in case someone didn't use that mod and it was good practice for me.
 
 ### 2. Archery Bracers — Competence Bonus Type on Bow Attack Rolls
 * **Category:** Item & Mechanics Fixes *(active immediately)*
@@ -86,7 +86,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 | Option | Effect | Requires Restart |
 | :--- | :--- | :---: |
-| **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` | No |
+| **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` Disabled by default | No |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |

@@ -31,7 +31,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 ---
 ## Registry of Fixes
 
-### 1. Amethyst Ring — Mistaken "Garnet Ring" Display Name (Disabled by default)
+### Amethyst Ring — Mistaken "Garnet Ring" Display Name (Disabled by default)
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Item & Blueprint:**
   * *Amethyst Ring* — `AmethystEncrustedRing` (`3cfeae23012c8b9488b5b36d51ee4a8d`)

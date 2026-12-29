@@ -64,6 +64,17 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * 
 ---
 
+### 4. Durance — Mistaken "Deterrence" Weapon Quality Name
+* **Category:** Item & Mechanics Fixes *(active immediately)*
+* **Affected Item & Blueprints:**
+  * *Durance* — `DuranceItem` (`971abbdca2a6d4b4e8aad10a076509e5`)
+  * `DuranceEnchantment` (`8e2cc3e249d794b4aa5428437f20556d`)
+  * `DuranceFeature` (`f2e4e8803d5219745b56f3922b4d7b17`)
+* **Vanilla Bug (`2.1.7b`):** `DuranceEnchantment` mistakenly uses the display name `Deterrence` in the weapon's *Qualities* section, even though its actual effect (`DuranceFeature`) grants immunity to the *Shaken* and *Sickened* conditions rather than the *Deterrence* weapon trait.
+* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItemEnchantment.Name` to rename `DuranceEnchantment` from `"Deterrence"` to `"Durance"` when enabled.
+
+---
+
 ## Configuration (`Ctrl + F10`)
 
 | Option | Effect | Requires Restart |

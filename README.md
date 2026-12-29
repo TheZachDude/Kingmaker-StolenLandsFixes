@@ -126,6 +126,12 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Tactical Leader — Swift Tactician Duration Formula
+* **Category:** Item, Class & Spell Fixes *(game restart required)*
+* **Affected Blueprint:** *Swift Tactician* — `TacticalLeaderFeatShareAbility` (`f1c8ec6179505714083ed9bd47599268`)
+* **Vanilla Bug (`2.1.7b`):** The ability's description states that allies retain shared teamwork feats for **3 rounds + 1 round per 2 Inquisitor levels** (`3 + floor(level / 2)`). However, its `ContextRankConfig` is configured with `m_Progression = StartPlusDivStep`, `m_StartLevel = -1`, and `m_StepLevel = 2`, which evaluates `1 + floor((level + 1) / 2)`. This makes the buff last **1 round less at odd levels** and **2 rounds less at even levels** (e.g., 3 rounds / 18s instead of 5 rounds / 30s at level 4, and 11 rounds instead of 13 rounds at level 20).
+* **Fix:** Updates the ability's `ContextRankConfig` at load time to `m_Progression = Div2PlusStep`, `m_StartLevel = 0`, and `m_StepLevel = 3` (`floor(level / 2) + 3`), matching the documented duration at every Inquisitor level. No custom GUIDs are added (save-safe).
+
 ## Quality of Life
 
 ### Class List — Alphabetical Sorting (PC & Controller UI)
@@ -135,6 +141,8 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * Controller UI: `CharGenClassPhaseVM.CreateClassListSelector`, `CharGenClassPhaseVM.CreateClassSequentionalSelector`
 * **Vanilla Behavior (`2.1.7b`):** While base classes are listed alphabetically in Character Creation and Level-Up, prestige classes appear in an arbitrary order (*Arcane Trickster*, *Stalwart Defender*, *Eldritch Knight*, *Dragon Disciple*, *Mystic Theurge*, *Duelist*, *Aldori Swordlord*).
 * **Improvement:** Sorts a UI-only copy of the class list alphabetically within each group—keeping base classes above prestige classes—for both PC and controller interfaces (including modded classes). `ProgressionRoot.CharacterClasses` is never permanently mutated, preserving index-based lookups such as *Beneath the Stolen Lands* boons.
+
+---
 
 ### Race List — Alphabetical Sorting (PC & Controller UI)
 * **Category:** Quality of Life *(opt-out; active immediately)*
@@ -161,6 +169,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Race List: sort playable races alphabetically (PC & controller UI)** | Sorts playable races alphabetically in Character Creation | No *(reload if UI was already opened)* |
 | **Stalwart Defender (Increased Damage Reduction): apply bonus DR only during Defensive Stance** | Restricts the extra DR from *Increased Damage Reduction* (`+1/—` per rank) to active *Defensive Stance* in both combat and the character sheet | No |
 | **Stalwart Defender (Internal Fortitude): grant Sickened/Nauseated immunity only during Defensive Stance** | Restricts *Sickened* and *Nauseated* immunities from *Internal Fortitude* to active *Defensive Stance* | Yes |
+| **Tactical Leader (Swift Tactician): fix duration formula to 3 + Inquisitor level / 2 rounds** | Fixes *Swift Tactician*'s `ContextRankConfig` progression so shared teamwork feats last `3 + floor(Inquisitor level / 2)` rounds instead of 1–2 rounds less | Yes |
 | **Enable verbose logging in the UMM console** | Outputs diagnostic information in the Unity Mod Manager log | No |
 
 ---

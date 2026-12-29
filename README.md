@@ -84,6 +84,27 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### 6. Stalwart Defender (Increased Damage Reduction) — Active Outside Defensive Stance
+* **Category:** Item & Mechanics Fixes *(active immediately)*
+* **Affected Class & Blueprints:**
+  * *Increased Damage Reduction* — `IncreasedDamageReductionDefensivePower` (`d10496e92d0799a40bb3930b8f4fda0d`)
+  * *Defensive Stance* — `DefensiveStanceBuff` (`3dccdf27a8209af478ac71cded18a271`)
+* **Vanilla Bug (`2.1.7b`):** `IncreasedDamageReductionDefensivePower` attaches `AddDamageResistancePhysical` and `ContextRankConfig` directly to the passive `BlueprintFeature`, causing the extra DR (`+1/—` per rank, up to `+2/—`) to remain permanently active even when the character is not in *Defensive Stance*.
+* **Fix:** Adds runtime Harmony Postfixes on `AddDamageResistanceBase.GetValue`, `UnitDescriptionHelper.ExctractDamageReduction`, and `UnitDescriptionHelper.ExtractDamageReductions` so the bonus DR applies in combat and displays on the character sheet only while `DefensiveStanceBuff` is active.
+
+---
+
+### 7. Stalwart Defender (Internal Fortitude) — Active Outside Defensive Stance
+* **Category:** Item & Class Fixes *(game restart required)*
+* **Affected Class & Blueprints:**
+  * *Internal Fortitude* — `InternalFortitudeDefensivePower` (`727fcc6ef87e568479ab9dc3a8a5dc6c`)
+  * *Defensive Stance* — `DefensiveStanceBuff` (`3dccdf27a8209af478ac71cded18a271`)
+  * *Internal Fortitude (Buff)* — `InternalFortitudeRageBuff` (`21ff8159995fe194b81d89b1c83f33a3`)
+* **Vanilla Bug (`2.1.7b`):** `InternalFortitudeDefensivePower` places its two `AddConditionImmunity` components (*Sickened* and *Nauseated*) directly on the passive `BlueprintFeature`, granting permanent immunity instead of restricting it to *Defensive Stance*.
+* **Fix:** Removes the two passive `AddConditionImmunity` components at blueprint load time and applies/removes the vanilla `InternalFortitudeRageBuff` via Harmony Postfixes on `Fact.TurnOn` and `Fact.Deactivate` whenever `DefensiveStanceBuff` starts or ends (no custom GUIDs added; save-safe).
+
+---
+
 ## Configuration (`Ctrl + F10`)
 
 | Option | Effect | Requires Restart |
@@ -93,6 +114,8 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |
+| **Stalwart Defender (Increased Damage Reduction): apply bonus DR only during Defensive Stance** | Restricts the extra DR from *Increased Damage Reduction* (`+1/—` per rank) to active *Defensive Stance* in both combat and the character sheet | No |
+| **Stalwart Defender (Internal Fortitude): grant Sickened/Nauseated immunity only during Defensive Stance** | Restricts *Sickened* and *Nauseated* immunities from *Internal Fortitude* to active *Defensive Stance* | Yes |
 | **Enable verbose logging in the UMM console** | Outputs diagnostic information in the Unity Mod Manager log | No |
 
 ---

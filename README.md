@@ -38,6 +38,8 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Vanilla Bug (`2.1.7b`):** `AmethystEncrustedRing` mistakenly displays as `"Garnet Ring"` in-game instead of `"Amethyst Ring"`.
 * **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Name` to return `"Amethyst Ring"` for this blueprint when enabled. I didn't realized the fix was already provided in *Kingmaker Bugfixes*. I kept it here in case someone didn't use that mod and it was good practice for me.
 
+---
+
 ### 2. Archery Bracers — Competence Bonus Type on Bow Attack Rolls
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**

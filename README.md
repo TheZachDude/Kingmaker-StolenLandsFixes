@@ -105,12 +105,25 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+## Quality of Life
+
+### Class List — Alphabetical Sorting (PC & Controller UI)
+* **Category:** Quality of Life *(opt-out; active immediately)*
+* **Affected UI Methods:**
+  * PC UI: `CharBPhaseClass.m_ClassesCollection` (getter), `CharBPhaseClassInChargen.m_ClassesCollection` (getter)
+  * Controller UI: `CharGenClassPhaseVM.CreateClassListSelector`, `CharGenClassPhaseVM.CreateClassSequentionalSelector`
+* **Vanilla Behavior (`2.1.7b`):** While base classes are listed alphabetically in Character Creation and Level-Up, prestige classes appear in an arbitrary order (*Arcane Trickster*, *Stalwart Defender*, *Eldritch Knight*, *Dragon Disciple*, *Mystic Theurge*, *Duelist*, *Aldori Swordlord*).
+* **Improvement:** Sorts a UI-only copy of the class list alphabetically within each group—keeping base classes above prestige classes—for both PC and controller interfaces (including modded classes). `ProgressionRoot.CharacterClasses` is never permanently mutated, preserving index-based lookups such as *Beneath the Stolen Lands* boons.
+
+---
+
 ## Configuration (`Ctrl + F10`)
 
 | Option | Effect | Requires Restart |
 | :--- | :--- | :---: |
 | **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` Disabled by default | No |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
+| **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |

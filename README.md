@@ -101,7 +101,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Defensive Stance* — `DefensiveStanceBuff` (`3dccdf27a8209af478ac71cded18a271`)
   * *Internal Fortitude (Buff)* — `InternalFortitudeRageBuff` (`21ff8159995fe194b81d89b1c83f33a3`)
 * **Vanilla Bug (`2.1.7b`):** `InternalFortitudeDefensivePower` places its two `AddConditionImmunity` components (*Sickened* and *Nauseated*) directly on the passive `BlueprintFeature`, granting permanent immunity instead of restricting it to *Defensive Stance*.
-* **Fix:** Removes the two passive `AddConditionImmunity` components at blueprint load time and applies/removes the vanilla `InternalFortitudeRageBuff` via Harmony Postfixes on `Fact.TurnOn` and `Fact.Deactivate` whenever `DefensiveStanceBuff` starts or ends (no custom GUIDs added; save-safe).
+* * **Fix:** Removes the two passive `AddConditionImmunity` components at blueprint load time, applies/removes the vanilla `InternalFortitudeRageBuff` via Harmony Postfixes on `Fact.TurnOn` and `Fact.Deactivate` whenever `DefensiveStanceBuff` starts or ends (no custom GUIDs added; save-safe), and updates the ability's description via `BlueprintUnitFact.Description` to clarify that the immunities only apply while in a defensive stance.
 
 ---
 

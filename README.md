@@ -1,1 +1,97 @@
 # Kingmaker-StolenLandsFixes
+
+A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built with Unity Mod Manager and Harmony.
+
+**Stolen Lands Fixes** is designed to complement existing community bug-fix mods (such as *Kingmaker Bugfixes*) by addressing remaining mechanical bugs, item issues, and misleading descriptions in `v2.1.7b`—with zero external mod dependencies and individual in-game toggles for every fix.
+
+---
+
+## My objectives and other remarks
+
+* **Standalone:** Zero external mod dependencies (only requires Unity Mod Manager).
+* **Modular & Configurable:** Every fix can be toggled individually in the Unity Mod Manager menu (`Ctrl + F10`).
+* **Minimal Footprint:** Patches target specific blueprints or methods rather than overhauling unrelated systems, keeping compatibility high with other mods.
+* **Kingmaker Bugfixes and this mod:** My mod is meant to complement *Kingmaker Bugfixes*. It is not a requirement, but it fixes bugs I didn't fix and that I don't intend to integrate in my mod.
+
+---
+
+## Requirements & Installation
+
+### Requirements
+* *Pathfinder: Kingmaker* `v2.1.7b`
+* [Unity Mod Manager](https://www.nexusmods.com/site/mods/21) (tested on `v0.34.2`)
+
+### Installation
+1. Download the latest release archive (`.zip`).
+2. Open **Unity Mod Manager**, select *Pathfinder: Kingmaker*, and drag and drop the `.zip` archive into the **Mods** tab.
+3. Launch the game and press `Ctrl + F10` to configure individual fixes.
+
+*(Blueprint-level fixes require a game restart after toggling; runtime Harmony fixes take effect immediately.)*
+
+---
+## Registry of Fixes
+
+### 1. Archery Bracers — Competence Bonus Type on Bow Attack Rolls
+* **Category:** Item & Mechanics Fixes *(active immediately)*
+* **Affected Items & Blueprints:**
+  * *Lesser Bracers of Archery* — `ArcheryBonusesLesser` (`1440703181bc6e54487b4673e73af34e`)
+  * *Bracers of Archery* — `ArcheryBonuses` (`136adc54467964446b2e790c1698d93a`)
+  * *Bracers of the Ruby Phoenix Champion* — `RubyPhoenixFeature` (`f614ae47f0d385445ac647c6ba6e2d26`)
+* **Vanilla Bug (`2.1.7b`):** Although these blueprints properly declare `Descriptor = Competence` on their `WeaponGroupAttackBonus` component, Owlcat's `WeaponGroupAttackBonus.OnEventAboutToTrigger` method ignores `this.Descriptor` and calls the untyped `evt.AddBonus(...)`. As a result, the bow attack bonus is treated as `[Other]` and illegally stacks with other `Competence` bonuses (such as Bard's *Inspire Courage*), while the damage bonus (`WeaponGroupDamageBonus`) correctly respects `Competence`.
+* **Fix:**
+  * Intercepts `WeaponGroupAttackBonus.OnEventAboutToTrigger` via a Harmony Prefix **only** when `Descriptor != ModifierDescriptor.None` (leaving untyped features such as Fighter's *Weapon Training* completely untouched).
+  * Applies the attack bonus as a typed temporary modifier on `evt.Initiator.Stats.AdditionalAttackBonus`, allowing the engine's native stacking rules to suppress lower `Competence` bonuses automatically.
+  * Tracks pending typed modifiers per rule instance via a `ConditionalWeakTable` and pairs Prefix/Finalizer patches on both overloads of `StatModifiersBreakdown.AddAttackRule` so the `[Competence]` bonus and item name display accurately in both the inventory tooltip and the combat log without leaking modifiers.
+
+---
+
+### 2. Archery Bracers — Explicit Bow Proficiency in Item Descriptions
+* **Category:** Item & Mechanics Fixes *(active immediately)*
+* **Affected Items & Blueprints:**
+  * *Lesser Bracers of Archery* — `BracersOfArcheryLesser` (`01d51ff5f3db2164b88aaa662a9b0f2e`)
+  * *Bracers of Archery* — `BracersOfArchery` (`0e7a0b96f67660c4ca74786c187a02d2`)
+  * *Bracers of the Ruby Phoenix Champion* — `RubyPhoenixItem` (`34682af5f1b1a814bb174077dc3b4ee2`)
+* **Vanilla Issue (`2.1.7b`):** All three bracers grant proficiency with longbows and shortbows while equipped, but none of their in-game descriptions mention it.
+* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Description` that appends *"They also grant proficiency with longbows and shortbows."* for these three GUIDs when enabled.
+
+---
+
+### 3. Bloodthirst — Evil Alignment Restriction
+* **Category:** Item Fixes *(game restart required)*
+* **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
+* **Vanilla Bug (`2.1.7b`):** The item's `EquipmentRestrictionAlignment` component is configured as `Alignment = Good, Not = True`, which blocks Good characters but allows Neutral characters to equip a weapon meant for Evil characters only.
+* **Fix:** Patches the item's `EquipmentRestrictionAlignment` component during `LibraryScriptableObject.LoadDictionary` to set `Alignment = Evil` and `Not = False`, restricting the weapon strictly to Evil characters.
+* 
+---
+
+## Configuration (`Ctrl + F10`)
+
+| Option | Effect | Requires Restart |
+| :--- | :--- | :---: |
+| **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
+| **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
+| **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |
+| **Enable verbose logging in the UMM console** | Outputs diagnostic information in the Unity Mod Manager log | No |
+
+---
+
+## Building from Source
+
+* **Target Framework:** `.NET Framework 4.8`
+* **Dependencies:** Game assemblies from `Kingmaker_Data\Managed\` (`Assembly-CSharp.dll`, `UnityEngine.dll`, `UnityEngine.CoreModule.dll`, `UnityEngine.IMGUIModule.dll`) and `UnityModManager.dll` / `0Harmony.dll` from Unity Mod Manager.
+* Clone the repository, ensure local assembly reference paths in `StolenLandsFixes.csproj` point to your game installation, and build in Visual Studio (`Release`).
+
+---
+
+## Credits & Acknowledgments
+
+* **Owlcat Games** for *Pathfinder: Kingmaker*
+* **Unity Mod Manager** & **Harmony** authors
+* **Pathfinder: Kingmaker Wiki** contributors for documenting `2.1.7b` bugs and blueprint GUIDs
+* Inspired by the modular approach of **Kingmaker Bug Fixes (`kmbf`)**
+
+---
+
+## License
+
+MIT License (see `LICENSE` file for details).

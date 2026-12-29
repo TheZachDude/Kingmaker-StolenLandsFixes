@@ -105,6 +105,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Immunity to Compulsions (Arcane Rank V) — Blocks Allied Compulsion Effects
+* **Category:** Item, Class, Spell & Kingdom Fixes *(game restart required)*
+* **Affected Blueprint:** *Immunity to Compulsions* — `ArcRank5-ImmunitytoCompulsions` (`868a0ad22d7fa4d4480deb50a9dca681`, applied via `ArcRank5-ImmunitytoCompulsionsKingdomBuff` / `4d50c92e5d6dc1849a853c8b32b95cca`)
+* **Vanilla Bug (`2.1.7b`):** The party-wide buff granted by the Arcane Rank V kingdom project applies `BuffDescriptorImmunity` and `SpellImmunityToSpellDescriptor` for `SpellDescriptor.Compulsion` with no caster filter (`IgnoreFeature = null`, `CasterIgnoreImmunityFact = null`). While fighting in claimed regions, this inadvertently makes party members immune to beneficial allied compulsion spells (such as *Blessing of Luck and Resolve*, *Heroism*, *Good Hope*, and *Rage*).
+* **Fix:** Assigns `ArcRank5-ImmunitytoCompulsions` as `IgnoreFeature` on `BuffDescriptorImmunity` and `CasterIgnoreImmunityFact` on `SpellImmunityToSpellDescriptor` at load time, paired with targeted Harmony patches on `BuffDescriptorImmunity.OnEventAboutToTrigger` and `UnitPartSpellResistance.SpellImmunity.CanApply` so all compulsion effects cast by allies (including allied summons and NPCs without the kingdom buff) bypass this specific immunity while enemy compulsions remain blocked. No custom GUIDs are added (save-safe).
+
+---
+
 ### Stalwart Defender (Increased Damage Reduction) — Active Outside Defensive Stance
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Class & Blueprints:**
@@ -164,6 +172,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
+| **Immunity to Compulsions (Arcane V): allow compulsion effects cast by allies** | Prevents the Arcane Rank V kingdom buff from blocking compulsion effects cast by allies while keeping full immunity against enemy compulsions | Yes |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |
 | **Race List: sort playable races alphabetically (PC & controller UI)** | Sorts playable races alphabetically in Character Creation | No *(reload if UI was already opened)* |

@@ -31,7 +31,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 ---
 ## Registry of Fixes
 
-### 1. Archery Bracers — Competence Bonus Type on Bow Attack Rolls
+### 1. Amethyst Ring — Mistaken "Garnet Ring" Display Name
+* **Category:** Item & Mechanics Fixes *(active immediately)*
+* **Affected Item & Blueprint:**
+  * *Amethyst Ring* — `AmethystEncrustedRing` (`3cfeae23012c8b9488b5b36d51ee4a8d`)
+* **Vanilla Bug (`2.1.7b`):** `AmethystEncrustedRing` mistakenly displays as `"Garnet Ring"` in-game instead of `"Amethyst Ring"`.
+* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Name` to return `"Amethyst Ring"` for this blueprint when enabled.
+
+### 2. Archery Bracers — Competence Bonus Type on Bow Attack Rolls
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**
   * *Lesser Bracers of Archery* — `ArcheryBonusesLesser` (`1440703181bc6e54487b4673e73af34e`)
@@ -45,7 +52,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 2. Archery Bracers — Explicit Bow Proficiency in Item Descriptions
+### 3. Archery Bracers — Explicit Bow Proficiency in Item Descriptions
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**
   * *Lesser Bracers of Archery* — `BracersOfArcheryLesser` (`01d51ff5f3db2164b88aaa662a9b0f2e`)
@@ -56,7 +63,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 3. Bloodthirst — Evil Alignment Restriction
+### 4. Bloodthirst — Evil Alignment Restriction
 * **Category:** Item Fixes *(game restart required)*
 * **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
 * **Vanilla Bug (`2.1.7b`):** The item's `EquipmentRestrictionAlignment` component is configured as `Alignment = Good, Not = True`, which blocks Good characters but allows Neutral characters to equip a weapon meant for Evil characters only.
@@ -64,7 +71,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 4. Durance — Mistaken "Deterrence" Weapon Quality Name
+### 5. Durance — Mistaken "Deterrence" Weapon Quality Name
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Item & Blueprints:**
   * *Durance* — `DuranceItem` (`971abbdca2a6d4b4e8aad10a076509e5`)
@@ -79,6 +86,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 | Option | Effect | Requires Restart |
 | :--- | :--- | :---: |
+| **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` | No |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |

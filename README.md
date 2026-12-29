@@ -61,7 +61,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
 * **Vanilla Bug (`2.1.7b`):** The item's `EquipmentRestrictionAlignment` component is configured as `Alignment = Good, Not = True`, which blocks Good characters but allows Neutral characters to equip a weapon meant for Evil characters only.
 * **Fix:** Patches the item's `EquipmentRestrictionAlignment` component during `LibraryScriptableObject.LoadDictionary` to set `Alignment = Evil` and `Not = False`, restricting the weapon strictly to Evil characters.
-* 
+
 ---
 
 ### 4. Durance — Mistaken "Deterrence" Weapon Quality Name
@@ -80,6 +80,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | Option | Effect | Requires Restart |
 | :--- | :--- | :---: |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
+| **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |
 | **Enable verbose logging in the UMM console** | Outputs diagnostic information in the Unity Mod Manager log | No |

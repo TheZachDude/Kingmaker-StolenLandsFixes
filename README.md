@@ -83,17 +83,6 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### Durance — Mistaken "Deterrence" Weapon Quality Name
-* **Category:** Item & Mechanics Fixes *(active immediately)*
-* **Affected Item & Blueprints:**
-  * *Durance* — `DuranceItem` (`971abbdca2a6d4b4e8aad10a076509e5`)
-  * `DuranceEnchantment` (`8e2cc3e249d794b4aa5428437f20556d`)
-  * `DuranceFeature` (`f2e4e8803d5219745b56f3922b4d7b17`)
-* **Vanilla Bug (`2.1.7b`):** `DuranceEnchantment` mistakenly uses the display name `Deterrence` in the weapon's *Qualities* section, even though its actual effect (`DuranceFeature`) grants immunity to the *Shaken* and *Sickened* conditions rather than the *Deterrence* weapon trait.
-* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItemEnchantment.Name` to rename `DuranceEnchantment` from `"Deterrence"` to `"Durance"` when enabled.
-
----
-
 ### Create Undead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
@@ -102,6 +91,17 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Create Undead (Guardian Armor)* — `CreateUndeadLivingArmor` (`43a1ea314c59c4a4eb2c193a1e17b805`)
 * **Vanilla Bug (`2.1.7b`):** The base *Create Undead* spell and both of its variants only carry the `Evil` descriptor and omit `Summoning`, preventing summon-enhancing items and effects (such as the *Ring of Enhanced Summons*) from applying to the summoned undead.
 * **Fix:** Adds `SpellDescriptor.Summoning` to the existing `SpellDescriptorComponent` on the base spell and both variants at load time (`Evil` -> `Summoning, Evil`). No custom GUIDs are added (save-safe).
+
+---
+
+### Durance — Mistaken "Deterrence" Weapon Quality Name
+* **Category:** Item & Mechanics Fixes *(active immediately)*
+* **Affected Item & Blueprints:**
+  * *Durance* — `DuranceItem` (`971abbdca2a6d4b4e8aad10a076509e5`)
+  * `DuranceEnchantment` (`8e2cc3e249d794b4aa5428437f20556d`)
+  * `DuranceFeature` (`f2e4e8803d5219745b56f3922b4d7b17`)
+* **Vanilla Bug (`2.1.7b`):** `DuranceEnchantment` mistakenly uses the display name `Deterrence` in the weapon's *Qualities* section, even though its actual effect (`DuranceFeature`) grants immunity to the *Shaken* and *Sickened* conditions rather than the *Deterrence* weapon trait.
+* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItemEnchantment.Name` to rename `DuranceEnchantment` from `"Deterrence"` to `"Durance"` when enabled.
 
 ---
 

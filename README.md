@@ -40,7 +40,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 8. Animate Dead — Missing `Summoning` Spell Descriptor
+### Animate Dead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
   * *Animate Dead* — `AnimateDead` (`4b76d32feb089ad4499c3a1ce8e1ac27`)
@@ -50,7 +50,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 2. Archery Bracers — Competence Bonus Type on Bow Attack Rolls
+### Archery Bracers — Competence Bonus Type on Bow Attack Rolls
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**
   * *Lesser Bracers of Archery* — `ArcheryBonusesLesser` (`1440703181bc6e54487b4673e73af34e`)
@@ -64,7 +64,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 3. Archery Bracers — Explicit Bow Proficiency in Item Descriptions
+### Archery Bracers — Explicit Bow Proficiency in Item Descriptions
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**
   * *Lesser Bracers of Archery* — `BracersOfArcheryLesser` (`01d51ff5f3db2164b88aaa662a9b0f2e`)
@@ -75,7 +75,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 4. Bloodthirst — Evil Alignment Restriction
+### Bloodthirst — Evil Alignment Restriction
 * **Category:** Item Fixes *(game restart required)*
 * **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
 * **Vanilla Bug (`2.1.7b`):** The item's `EquipmentRestrictionAlignment` component is configured as `Alignment = Good, Not = True`, which blocks Good characters but allows Neutral characters to equip a weapon meant for Evil characters only.
@@ -83,7 +83,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 5. Durance — Mistaken "Deterrence" Weapon Quality Name
+### Durance — Mistaken "Deterrence" Weapon Quality Name
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Item & Blueprints:**
   * *Durance* — `DuranceItem` (`971abbdca2a6d4b4e8aad10a076509e5`)
@@ -94,7 +94,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 9. Create Undead — Missing `Summoning` Spell Descriptor
+### Create Undead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
   * *Create Undead* — `CreateUndeadBase` (`76a11b460be25e44ca85904d6806e5a3`)
@@ -105,7 +105,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 6. Stalwart Defender (Increased Damage Reduction) — Active Outside Defensive Stance
+### Stalwart Defender (Increased Damage Reduction) — Active Outside Defensive Stance
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Class & Blueprints:**
   * *Increased Damage Reduction* — `IncreasedDamageReductionDefensivePower` (`d10496e92d0799a40bb3930b8f4fda0d`)
@@ -115,7 +115,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### 7. Stalwart Defender (Internal Fortitude) — Active Outside Defensive Stance
+### Stalwart Defender (Internal Fortitude) — Active Outside Defensive Stance
 * **Category:** Item & Class Fixes *(game restart required)*
 * **Affected Class & Blueprints:**
   * *Internal Fortitude* — `InternalFortitudeDefensivePower` (`727fcc6ef87e568479ab9dc3a8a5dc6c`)

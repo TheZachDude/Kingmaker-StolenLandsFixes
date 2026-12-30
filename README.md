@@ -115,6 +115,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Charge — Target Field Displays "0 feet" Instead of Double Normal Speed
+* **Category:** Immediate Fixes *(no restart required)*
+* **Affected Method / Blueprint:** `BlueprintAbility.GetTarget()` — affects `ChargeAbility` (`c78506dd0e14f7c45a599990e4e65038`) and any other `AbilityRange.DoubleMove` ability
+* **Vanilla Bug (`2.1.7b`):** `ChargeAbility` uses `Range = AbilityRange.DoubleMove` with `CustomRange = 0 ft.`. Because `LocalizedTexts.Instance.AbilityTargetRanges` has no entry for `AbilityRange.DoubleMove`, `BlueprintAbility.GetTarget()` falls back to the `WithinCustomRange` branch using `GetRange(false)`, which evaluates to `0 feet` without a caster context (`"One enemy creature within 0 feet."`).
+* **Fix:** Adds a Harmony postfix on `BlueprintAbility.GetTarget()` that replaces the fallback `WithinCustomRange` text (`"within 0 feet"`) with `"within double your normal speed"` whenever `Range == AbilityRange.DoubleMove`.
+
+---
+
 ### Create Undead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
@@ -239,6 +247,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Artifice Domain (Ecclesitheurge): grant Artifice domain spells when not chosen as primary or secondary domain** | Restores missing `AddSpecialSpellListForArchetype` on `ArtificeDomainAllowed` for Ecclesitheurge | Yes |
 | **Asmodeus: grant Heavy Mace & Light Mace proficiencies and fix favored weapon description** | Adds `HeavyMace` and `LightMace` proficiencies to `AsmodeusFeature` and updates its description from `Mace` to `Heavy Mace, Light Mace` | Yes |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
+| **Charge: fix Target tooltip displaying '0 feet' instead of 'double your normal speed'** | Replaces the broken `0 feet` fallback in `BlueprintAbility.GetTarget()` with `within double your normal speed` for `AbilityRange.DoubleMove` abilities | Yes |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Darkness Domain (Moonfire): deal 1d10 damage per class level against lycanthropes** | Wraps `DarknessDomainGreaterAbility` damage in a `LycanthropeType` check so lycanthropes take `1d10` per class level instead of `1d8` per 2 class levels | Yes |

@@ -40,6 +40,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Asmodeus — Missing Favored Weapon Proficiency & Ambiguous Description
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `AsmodeusFeature` (`a3a5ccc9c670e6f4ca4a686d23b89900`)
+* **Vanilla Bug (`2.1.7b`):** `AsmodeusFeature` has no weapon proficiency component (unlike other deities such as `ToragFeature`), leaving Ecclesitheurges who worship Asmodeus (and lack Simple Weapon Proficiency) without proficiency in their deity's favored weapon. Additionally, its description lists `"Favored Weapon: Mace"`, even though *Pathfinder: Kingmaker* only has `Light Mace` and `Heavy Mace` weapon categories.
+* **Fix:** Adds `AddProficiencies` (`WeaponCategory.HeavyMace`, `WeaponCategory.LightMace`) directly to `AsmodeusFeature` and updates its localized description text from `"Favored Weapon: Mace"` to `"Favored Weapon: Heavy Mace, Light Mace"`.
+
+---
+
 ### Animate Dead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
@@ -229,6 +237,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Armored Hulk (Armored Swiftness): prevent +5/+10 stacking and cap bonus at armor speed penalty** | Prevents Armored Swiftness (+5) and Improved Armored Swiftness (+10) from stacking into +15 and caps the bonus at the actual armor speed penalty | Yes |
 | **Artifice Domain (Aura of Efficiency): fix DR scaling (1/- at lv 8, +1/- every 3 levels)** | Fixes `ArtificeDomainGreaterEffect` DR progression from `Level / 3` to `1/-` at level 8, `+1/-` every 3 levels beyond 8th | Yes |
 | **Artifice Domain (Ecclesitheurge): grant Artifice domain spells when not chosen as primary or secondary domain** | Restores missing `AddSpecialSpellListForArchetype` on `ArtificeDomainAllowed` for Ecclesitheurge | Yes |
+| **Asmodeus: grant Heavy Mace & Light Mace proficiencies and fix favored weapon description** | Adds `HeavyMace` and `LightMace` proficiencies to `AsmodeusFeature` and updates its description from `Mace` to `Heavy Mace, Light Mace` | Yes |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |

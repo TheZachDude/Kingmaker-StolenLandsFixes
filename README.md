@@ -113,6 +113,22 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Magus (Spell Combat) — Full-Round Spells and Failed Non-Standard Spells Trigger Spell Combat
+* **Category:** Runtime Fixes *(no restart required)*
+* **Affected Methods:** `Kingmaker.Controllers.MagusController.HandleUnitCommandDidAct`, `Kingmaker.Controllers.MagusController.HandleUnitCommandDidEnd`
+* **Vanilla Bug (`2.1.7b`):** Spell Combat is supposed to work only with Magus spells that have a casting time of 1 standard action. However, `HandleUnitCommandDidAct` checks only `unitUseAbility.Type == UnitCommand.CommandType.Standard` without checking `!unitUseAbility.Spell.RequireFullRoundAction`, allowing full-round spells (such as spontaneous metamagic spells cast by an Eldritch Scion) to open a Spell Combat window. In addition, `HandleUnitCommandDidEnd` updates `LastCastedMagusSpellTime` and `LastSpellCombatOpportunityTime` on `ResultType.Fail` without checking the action type at all, so failed Swift (e.g., *Quickened*), Free, Move, or Full-Round spells falsely trigger Spell Combat and apply the `-2` attack penalty (`MagusSpellCombatBuff`) to the next attack.
+* **Fix:** Restores `UnitPartMagus.LastSpellCombatOpportunityTime` in `HandleUnitCommandDidAct` when `RequireFullRoundAction` is true (blocking Spell Combat while keeping Spellstrike delivery intact), and skips `HandleUnitCommandDidEnd` for failed `UnitUseAbility` commands that are non-Standard or Full-Round.
+
+---
+
+### Magus (Spellstrike) — Free Extra Weapon Attack Granted on Failed Touch Spells
+* **Category:** Runtime Fixes *(no restart required)*
+* **Affected Methods:** `Kingmaker.Controllers.MagusController.HandleUnitCommandDidAct` (invoked by `UnitCommand.Tick`)
+* **Vanilla Bug (`2.1.7b`):** `UnitCommand.Tick` unconditionally raises `IUnitCommandActHandler.HandleUnitCommandDidAct` immediately after `OnAction()`, even when `OnAction()` returns `UnitCommand.ResultType.Fail` (such as Arcane Spell Failure, a failed concentration check, or a failed Use Magic Device check with Wand Wielder). Because `MagusController.HandleUnitCommandDidAct` never checks `command.Result`, failing to cast a standard-action touch spell (`StickyTouch`) with Spellstrike active still applies `MagusSpellStrikeBuff`, granting a free extra weapon attack at highest BAB with no spell charge held.
+* **Fix:** Patches `MagusController.HandleUnitCommandDidAct` to remove `MagusSpellStrikeBuff` if it was newly applied by a `UnitUseAbility` command whose `Result` is `UnitCommand.ResultType.Fail`.
+
+---
+
 ### Stalwart Defender (Increased Damage Reduction) — Active Outside Defensive Stance
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Class & Blueprints:**
@@ -175,6 +191,8 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Immunity to Compulsions (Arcane V): allow compulsion effects cast by allies** | Prevents the Arcane Rank V kingdom buff from blocking compulsion effects cast by allies while keeping full immunity against enemy compulsions | Yes |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |
+| **Magus (Spell Combat): ignore full-round spells and failed swift/free/move spells** | Prevents full-round spells and failed Swift/Free/Move/Full-Round spells from opening a Spell Combat window or applying its `-2` attack penalty | Yes |
+| **Magus (Spellstrike): do not grant a free extra attack when spellcasting fails** | Prevents failed touch spells (e.g., Arcane Spell Failure or failed concentration) from granting `MagusSpellStrikeBuff`'s extra weapon attack | Yes |
 | **Race List: sort playable races alphabetically (PC & controller UI)** | Sorts playable races alphabetically in Character Creation | No *(reload if UI was already opened)* |
 | **Stalwart Defender (Increased Damage Reduction): apply bonus DR only during Defensive Stance** | Restricts the extra DR from *Increased Damage Reduction* (`+1/—` per rank) to active *Defensive Stance* in both combat and the character sheet | No |
 | **Stalwart Defender (Internal Fortitude): grant Sickened/Nauseated immunity only during Defensive Stance** | Restricts *Sickened* and *Nauseated* immunities from *Internal Fortitude* to active *Defensive Stance* | Yes |

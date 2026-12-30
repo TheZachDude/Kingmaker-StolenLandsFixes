@@ -40,14 +40,6 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
-### Asmodeus — Missing Favored Weapon Proficiency & Ambiguous Description
-* **Category:** Blueprint Fixes *(restart required)*
-* **Affected Blueprint:** `AsmodeusFeature` (`a3a5ccc9c670e6f4ca4a686d23b89900`)
-* **Vanilla Bug (`2.1.7b`):** `AsmodeusFeature` has no weapon proficiency component (unlike other deities such as `ToragFeature`), leaving Ecclesitheurges who worship Asmodeus (and lack Simple Weapon Proficiency) without proficiency in their deity's favored weapon. Additionally, its description lists `"Favored Weapon: Mace"`, even though *Pathfinder: Kingmaker* only has `Light Mace` and `Heavy Mace` weapon categories.
-* **Fix:** Adds `AddProficiencies` (`WeaponCategory.HeavyMace`, `WeaponCategory.LightMace`) directly to `AsmodeusFeature` and updates its localized description text from `"Favored Weapon: Mace"` to `"Favored Weapon: Heavy Mace, Light Mace"`.
-
----
-
 ### Animate Dead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
@@ -104,6 +96,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Affected Blueprint:** `ArtificeDomainAllowed` (`9656b1c7214180f4b9a6ab56f83b92fb`)
 * **Vanilla Bug (`2.1.7b`):** Out of all 33 `*DomainAllowed` blueprints in the game, 32 include an `AddSpecialSpellListForArchetype` component granting their domain spell list to `EcclesitheurgeArchetype`. `ArtificeDomainAllowed` is the only one missing this component, preventing Ecclesitheurges whose deity grants the Artifice Domain from preparing its spells unless they select Artifice as their primary or secondary domain.
 * **Fix:** Adds `AddSpecialSpellListForArchetype` (`CharacterClass = ClericClass`, `SpellList = ArtificeDomainSpellList`, `Archetype = EcclesitheurgeArchetype`) to `ArtificeDomainAllowed`.
+
+---
+
+### Asmodeus — Missing Favored Weapon Proficiency & Ambiguous Description
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `AsmodeusFeature` (`a3a5ccc9c670e6f4ca4a686d23b89900`)
+* **Vanilla Bug (`2.1.7b`):** `AsmodeusFeature` has no weapon proficiency component (unlike other deities such as `ToragFeature`), leaving Ecclesitheurges who worship Asmodeus (and lack Simple Weapon Proficiency) without proficiency in their deity's favored weapon. Additionally, its description lists `"Favored Weapon: Mace"`, even though *Pathfinder: Kingmaker* only has `Light Mace` and `Heavy Mace` weapon categories.
+* **Fix:** Adds `AddProficiencies` (`WeaponCategory.HeavyMace`, `WeaponCategory.LightMace`) directly to `AsmodeusFeature` and updates its localized description text from `"Favored Weapon: Mace"` to `"Favored Weapon: Heavy Mace, Light Mace"`.
 
 ---
 

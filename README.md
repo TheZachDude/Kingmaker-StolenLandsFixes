@@ -150,6 +150,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Divine Intervention — Erroneous Increased Reach
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `DivineInterventionScimitarItem` (`8df12b4e95fee2846a4c78b1bb2faa50`)
+* **Vanilla Bug (`2.1.7b`):** `DivineInterventionScimitarItem` (+4 holy flaming scimitar) erroneously includes the `TheDeceiverReach1` (`ba74409f08836e34fbdc1c29e44478c9`) enchantment belonging to another item, which grants an unintended `+5` enhancement bonus to `Reach` via `AddStatBonusEquipment`.
+* **Fix:** Removes `TheDeceiverReach1` (`ba74409f08836e34fbdc1c29e44478c9`) from `DivineInterventionScimitarItem`'s `m_Enchantments` array, restoring standard scimitar reach.
+
+---
+
 ### Durance — Mistaken "Deterrence" Weapon Quality Name
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Item & Blueprints:**
@@ -260,6 +268,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Darkness Domain (Moonfire): deal 1d10 damage per class level against lycanthropes** | Wraps `DarknessDomainGreaterAbility` damage in a `LycanthropeType` check so lycanthropes take `1d10` per class level instead of `1d8` per 2 class levels | Yes |
+| **Divine Intervention: remove erroneous +5 Reach enchantment (TheDeceiverReach1)** | Removes the misplaced `TheDeceiverReach1` (+5 Reach) enchantment from `DivineInterventionScimitarItem` | Yes |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Immunity to Compulsions (Arcane V): allow compulsion effects cast by allies** | Prevents the Arcane Rank V kingdom buff from blocking compulsion effects cast by allies while keeping full immunity against enemy compulsions | Yes |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |

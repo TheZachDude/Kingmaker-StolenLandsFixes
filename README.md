@@ -9,7 +9,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 ## My objectives and other remarks
 
 * **Standalone:** Zero external mod dependencies (only requires Unity Mod Manager).
-* **Modular & Configurable:** Every fix can be toggled individually in the Unity Mod Manager menu (`Ctrl + F10`).
+* **Modular & Configurable:** Every fix can be toggled individually in the Unity Mod Manager menu (`Ctrl + F10`). Some fixes require a restart to activate or deactivate. I've documented those in this repositery.
 * **Minimal Footprint:** Patches target specific blueprints or methods rather than overhauling unrelated systems, keeping compatibility high with other mods.
 * **Kingmaker Bugfixes and this mod:** My mod is meant to complement *Kingmaker Bugfixes*. It is not a requirement, but it fixes bugs I didn't fix and that I don't intend to integrate in my mod.
 

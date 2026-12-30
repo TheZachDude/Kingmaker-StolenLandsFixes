@@ -75,6 +75,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Armored Hulk (Armored Swiftness & Improved Armored Swiftness) — Improper +15 Stacking and Missing Speed Cap
+* **Category:** Runtime Fixes *(restart required)*
+* **Affected Blueprints / Methods:** `ArmoredHulkArmoredSwiftness` (`f95f4f3a10917114c82bcbebc4d0fd36`), `ArmoredHulkImprovedArmoredSwiftness` (`0db9a2b013e8fc6409611c2a16ae56bc`), `SpeedBonusInArmorCategory.CheckArmor`, `ItemEntityArmor.RecalculateStats`
+* **Vanilla Bug (`2.1.7b`):** `ArmoredHulkArchetype` grants `ArmoredHulkArmoredSwiftness` (`+5` speed in medium/heavy armor) at level 2 and `ArmoredHulkImprovedArmoredSwiftness` (`+10` speed in medium/heavy armor) at level 5 without removing the level 2 feature. Because both components use `ModifierDescriptor.None`, they stack into a `+15` speed bonus at level 5+, allowing a 30 ft character in medium or heavy armor (`-10` penalty) to move at 35 ft — faster than while unarmored. Furthermore, neither component enforces the tabletop/description cap (*"to a maximum of her speed"*), so characters immune to armor speed penalties (Dwarves with *Slow and Steady*, multiclassed Fighters with *Armor Training*) or Small races (`-5` penalty) gain excess speed above their base speed.
+* **Fix:** Patches `SpeedBonusInArmorCategory` exclusively for Armored Hulk's two swiftness features so `Armored Swiftness` is suppressed while `Improved Armored Swiftness` is active, and caps the applied speed bonus to the unit's actual armor speed penalty (`0` when immune via *Slow and Steady* or *Armor Training*, `5` when racial speed is below 30, `10` otherwise), automatically refreshing on `ItemEntityArmor.RecalculateStats`.
+
+---
+
 ### Bloodthirst — Evil Alignment Restriction
 * **Category:** Item Fixes *(game restart required)*
 * **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
@@ -184,6 +192,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | :--- | :--- | :---: |
 | **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` Disabled by default | No |
 | **Animate Dead: add missing Summoning descriptor (standard & Jaethal)** | Adds the `Summoning` spell descriptor to *Animate Dead* and Jaethal's variant so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
+| **Armored Hulk (Armored Swiftness): prevent +5/+10 stacking and cap bonus at armor speed penalty** | Prevents Armored Swiftness (+5) and Improved Armored Swiftness (+10) from stacking into +15 and caps the bonus at the actual armor speed penalty | Yes |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |

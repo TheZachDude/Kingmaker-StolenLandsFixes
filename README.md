@@ -150,6 +150,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Daze — Missing 1-Minute Immunity
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `Daze` (`55f14bc84d7c85446b07a1b5dd6b2b4c`)
+* **Vanilla Bug (`2.1.7b`):** `Daze`'s `AbilityEffectRunAction` applies `DazeBuff` (`9934fedff1b14994ea90205d189c8759`) for 1 round on a failed Will save, but never grants or checks the 1-minute immunity stated in its description ("After a creature has been dazed by this spell, it is immune to the effects of this spell for 1 minute"), allowing targets to be chain-dazed indefinitely.
+* **Fix:** Registers a dedicated `StolenLandsFixes_DazeImmunityBuff` (`a7f3c81e4b2d49a18e5c6f0d12349b71`) applied for 1 minute (`IsNotDispelable = true`) alongside `DazeBuff` on a failed save, adds an inverted `AbilityTargetHasFact` check to prevent targeting immune creatures, and wraps the `AbilityEffectRunAction` in a `ContextConditionHasBuff` (`Not = true`) guard against simultaneous casts in the same round.
+
+---
+
 ### Divine Intervention — Erroneous Increased Reach
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `DivineInterventionScimitarItem` (`8df12b4e95fee2846a4c78b1bb2faa50`)
@@ -268,6 +276,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Darkness Domain (Moonfire): deal 1d10 damage per class level against lycanthropes** | Wraps `DarknessDomainGreaterAbility` damage in a `LycanthropeType` check so lycanthropes take `1d10` per class level instead of `1d8` per 2 class levels | Yes |
+| **Daze: grant 1-minute immunity after a creature is dazed by the spell** | Applies a 1-minute `Daze Immunity` buff on a failed save against `Daze` and blocks re-targeting or re-applying the spell while active | Yes |
 | **Divine Intervention: remove erroneous +5 Reach enchantment (TheDeceiverReach1)** | Removes the misplaced `TheDeceiverReach1` (+5 Reach) enchantment from `DivineInterventionScimitarItem` | Yes |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Immunity to Compulsions (Arcane V): allow compulsion effects cast by allies** | Prevents the Arcane Rank V kingdom buff from blocking compulsion effects cast by allies while keeping full immunity against enemy compulsions | Yes |

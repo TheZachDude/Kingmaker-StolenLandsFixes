@@ -9,7 +9,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 ## My objectives and other remarks
 
 * **Standalone:** Zero external mod dependencies (only requires Unity Mod Manager).
-* **Modular & Configurable:** Every fix can be toggled individually in the Unity Mod Manager menu (`Ctrl + F10`). Some fixes require a restart to activate or deactivate. I've documented those in this repositery.
+* **Modular & Configurable:** Every fix can be toggled individually in the Unity Mod Manager menu (`Ctrl + F10`). Some fixes require a restart to activate or deactivate. I've documented those in this repository.
 * **Minimal Footprint:** Patches target specific blueprints or methods rather than overhauling unrelated systems, keeping compatibility high with other mods.
 * **Kingmaker Bugfixes and this mod:** My mod is meant to complement *Kingmaker Bugfixes*. It is not a requirement, but it fixes bugs I didn't fix and that I don't intend to integrate in my mod.
 
@@ -36,7 +36,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Affected Item & Blueprint:**
   * *Amethyst Ring* — `AmethystEncrustedRing` (`3cfeae23012c8b9488b5b36d51ee4a8d`)
 * **Vanilla Bug (`2.1.7b`):** `AmethystEncrustedRing` mistakenly displays as `"Garnet Ring"` in-game instead of `"Amethyst Ring"`.
-* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Name` to return `"Amethyst Ring"` for this blueprint when enabled. I didn't realized the fix was already provided in *Kingmaker Bugfixes*. I kept it here in case someone didn't use that mod and it was good practice for me.
+* **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Name` to return `"Amethyst Ring"` for this blueprint when enabled. I didn't realize the fix was already provided in *Kingmaker Bugfixes*. I kept it here in case someone didn't use that mod and it was good practice for me.
 ---
 ### Animate Dead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
@@ -91,7 +91,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Vanilla Bug (`2.1.7b`):** `AsmodeusFeature` has no weapon proficiency component (unlike other deities such as `ToragFeature`), leaving Ecclesitheurges who worship Asmodeus (and lack Simple Weapon Proficiency) without proficiency in their deity's favored weapon. Additionally, its description lists `"Favored Weapon: Mace"`, even though *Pathfinder: Kingmaker* only has `Light Mace` and `Heavy Mace` weapon categories.
 * **Fix:** Adds `AddProficiencies` (`WeaponCategory.HeavyMace`, `WeaponCategory.LightMace`) directly to `AsmodeusFeature` and updates its localized description text from `"Favored Weapon: Mace"` to `"Favored Weapon: Heavy Mace, Light Mace"`.
 ---
-### 21. Black Salt — Broken On-Hit Ability Score Damage
+### Black Salt — Broken On-Hit Ability Score Damage
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `BlackSaltEnchantment` (`d686790990d66394b937f0a1ad536682`) on `BlackSaltItem` (`0719364187329ce43abff3c214587df7`)
 * **Vanilla Bug (`2.1.7b`):** `BlackSaltEnchantment`'s `AddInitiatorAttackRollTrigger` uses `BuffActionAddStatBonus` inside all 6 `ContextActionRandomize` branches. Because `BuffActionAddStatBonus` only functions inside a buff context, the weapon's on-hit ability score damage never triggers. Additionally, the `N = 8` fallback `ContextConditionStatValue` in the Dexterity branch has `Stat = StatType.Unknown` instead of `StatType.Dexterity`.
@@ -177,12 +177,6 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Vanilla Bug (`2.1.7b`):** `IncreasedDamageReductionDefensivePower` attaches `AddDamageResistancePhysical` and `ContextRankConfig` directly to the passive `BlueprintFeature`, causing the extra DR (`+1/—` per rank, up to `+2/—`) to remain permanently active even when the character is not in *Defensive Stance*.
 * **Fix:** Adds runtime Harmony Postfixes on `AddDamageResistanceBase.GetValue`, `UnitDescriptionHelper.ExctractDamageReduction`, and `UnitDescriptionHelper.ExtractDamageReductions` so the bonus DR applies in combat and displays on the character sheet only while `DefensiveStanceBuff` is active.
 ---
-### Sun Domain (Nimbus of Light) — Missing DC Calculation (Flat DC 11)
-* **Category:** Blueprint Fixes *(restart required)*
-* **Affected Blueprint:** `SunDomainGreaterAura` (`cfe8c5683c759f047a56a4b5e77ac93f`)
-* **Vanilla Bug (`2.1.7b`):** `SunDomainGreaterAura` (and its parent buff/ability) has no `ContextAbilityParamsCalculator` component. Without it, the Fortitude saving throw against the aura's Blindness effect falls back to a flat base DC of `11` regardless of the caster's class level or Wisdom modifier.
-* **Fix:** Adds a custom `ContextAbilityParamsCalculator` (`NimbusOfLightParamsCalculator`) to `SunDomainGreaterAura` that computes the ability parameters using `StatType.Wisdom` and the combined `ClericClass` + `InquisitorClass` level (`10 + 1/2 class level + Wisdom modifier`).
----
 ### Stalwart Defender (Internal Fortitude) — Active Outside Defensive Stance
 * **Category:** Item & Class Fixes *(game restart required)*
 * **Affected Class & Blueprints:**
@@ -190,7 +184,13 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Defensive Stance* — `DefensiveStanceBuff` (`3dccdf27a8209af478ac71cded18a271`)
   * *Internal Fortitude (Buff)* — `InternalFortitudeRageBuff` (`21ff8159995fe194b81d89b1c83f33a3`)
 * **Vanilla Bug (`2.1.7b`):** `InternalFortitudeDefensivePower` places its two `AddConditionImmunity` components (*Sickened* and *Nauseated*) directly on the passive `BlueprintFeature`, granting permanent immunity instead of restricting it to *Defensive Stance*.
-* * **Fix:** Removes the two passive `AddConditionImmunity` components at blueprint load time, applies/removes the vanilla `InternalFortitudeRageBuff` via Harmony Postfixes on `Fact.TurnOn` and `Fact.Deactivate` whenever `DefensiveStanceBuff` starts or ends (no custom GUIDs added; save-safe), and updates the ability's description via `BlueprintUnitFact.Description` to clarify that the immunities only apply while in a defensive stance.
+* **Fix:** Removes the two passive `AddConditionImmunity` components at blueprint load time, applies/removes the vanilla `InternalFortitudeRageBuff` via Harmony Postfixes on `Fact.TurnOn` and `Fact.Deactivate` whenever `DefensiveStanceBuff` starts or ends (no custom GUIDs added; save-safe), and updates the ability's description via `BlueprintUnitFact.Description` to clarify that the immunities only apply while in a defensive stance.
+---
+### Sun Domain (Nimbus of Light) — Missing DC Calculation (Flat DC 11)
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `SunDomainGreaterAura` (`cfe8c5683c759f047a56a4b5e77ac93f`)
+* **Vanilla Bug (`2.1.7b`):** `SunDomainGreaterAura` (and its parent buff/ability) has no `ContextAbilityParamsCalculator` component. Without it, the Fortitude saving throw against the aura's Blindness effect falls back to a flat base DC of `11` regardless of the caster's class level or Wisdom modifier.
+* **Fix:** Adds a custom `ContextAbilityParamsCalculator` (`NimbusOfLightParamsCalculator`) to `SunDomainGreaterAura` that computes the ability parameters using `StatType.Wisdom` and the combined `ClericClass` + `InquisitorClass` level (`10 + 1/2 class level + Wisdom modifier`).
 ---
 ### Tactical Leader — Swift Tactician Duration Formula
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
@@ -222,7 +222,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 | Option | Effect | Requires Restart |
 | :--- | :--- | :---: |
-| **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` Disabled by default | No |
+| **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` (Disabled by default) | No |
 | **Animate Dead: add missing Summoning descriptor (standard & Jaethal)** | Adds the `Summoning` spell descriptor to *Animate Dead* and Jaethal's variant so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Armored Hulk (Armored Swiftness): prevent +5/+10 stacking and cap bonus at armor speed penalty** | Prevents Armored Swiftness (+5) and Improved Armored Swiftness (+10) from stacking into +15 and caps the bonus at the actual armor speed penalty | Yes |
 | **Artifice Domain (Aura of Efficiency): fix DR scaling (1/- at lv 8, +1/- every 3 levels)** | Fixes `ArtificeDomainGreaterEffect` DR progression from `Level / 3` to `1/-` at level 8, `+1/-` every 3 levels beyond 8th | Yes |
@@ -230,7 +230,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Asmodeus: grant Heavy Mace & Light Mace proficiencies and fix favored weapon description** | Adds `HeavyMace` and `LightMace` proficiencies to `AsmodeusFeature` and updates its description from `Mace` to `Heavy Mace, Light Mace` | Yes |
 | **Black Salt: fix on-hit ability score damage (replace broken BuffActionAddStatBonus)** | Replaces `BuffActionAddStatBonus` with `ContextActionDealDamage` (`AbilityDamage`) on `BlackSaltEnchantment` and fixes the Dexterity `N = 8` stat condition | Yes |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
-| **Charge: fix Target tooltip displaying '0 feet' instead of 'double your normal speed'** | Replaces the broken `0 feet` fallback in `BlueprintAbility.GetTarget()` with `within double your normal speed` for `AbilityRange.DoubleMove` abilities | Yes |
+| **Charge: fix Target tooltip displaying '0 feet' instead of 'double your normal speed'** | Replaces the broken `0 feet` fallback in `BlueprintAbility.GetTarget()` with `within double your normal speed` for `AbilityRange.DoubleMove` abilities | No |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Darkness Domain (Moonfire): deal 1d10 damage per class level against lycanthropes** | Wraps `DarknessDomainGreaterAbility` damage in a `LycanthropeType` check so lycanthropes take `1d10` per class level instead of `1d8` per 2 class levels | Yes |
@@ -240,8 +240,8 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Immunity to Compulsions (Arcane V): allow compulsion effects cast by allies** | Prevents the Arcane Rank V kingdom buff from blocking compulsion effects cast by allies while keeping full immunity against enemy compulsions | Yes |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: mention longbow & shortbow proficiency in description** | Appends the hidden bow proficiency note to all three bracers' tooltips | No |
-| **Magus (Spell Combat): ignore full-round spells and failed swift/free/move spells** | Prevents full-round spells and failed Swift/Free/Move/Full-Round spells from opening a Spell Combat window or applying its `-2` attack penalty | Yes |
-| **Magus (Spellstrike): do not grant a free extra attack when spellcasting fails** | Prevents failed touch spells (e.g., Arcane Spell Failure or failed concentration) from granting `MagusSpellStrikeBuff`'s extra weapon attack | Yes |
+| **Magus (Spell Combat): ignore full-round spells and failed swift/free/move spells** | Prevents full-round spells and failed Swift/Free/Move/Full-Round spells from opening a Spell Combat window or applying its `-2` attack penalty | No |
+| **Magus (Spellstrike): do not grant a free extra attack when spellcasting fails** | Prevents failed touch spells (e.g., Arcane Spell Failure or failed concentration) from granting `MagusSpellStrikeBuff`'s extra weapon attack | No |
 | **Race List: sort playable races alphabetically (PC & controller UI)** | Sorts playable races alphabetically in Character Creation | No *(reload if UI was already opened)* |
 | **Stag Helmet: apply +1 attack bonus against flanked/flat-footed targets as Insight instead of untyped** | Replaces `FlankedAttackBonus` on `StagHelmetFeature` with a typed `Insight` attack bonus (`Insight: +1 [Stag Helmet]`) | Yes |
 | **Stalwart Defender (Increased Damage Reduction): apply bonus DR only during Defensive Stance** | Restricts the extra DR from *Increased Damage Reduction* (`+1/—` per rank) to active *Defensive Stance* in both combat and the character sheet | No |

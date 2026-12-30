@@ -37,9 +37,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Amethyst Ring* — `AmethystEncrustedRing` (`3cfeae23012c8b9488b5b36d51ee4a8d`)
 * **Vanilla Bug (`2.1.7b`):** `AmethystEncrustedRing` mistakenly displays as `"Garnet Ring"` in-game instead of `"Amethyst Ring"`.
 * **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Name` to return `"Amethyst Ring"` for this blueprint when enabled. I didn't realized the fix was already provided in *Kingmaker Bugfixes*. I kept it here in case someone didn't use that mod and it was good practice for me.
-
 ---
-
 ### Animate Dead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
@@ -47,9 +45,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Animate Dead (Jaethal)* — `UndeadSummonAnimate` (`4c1556984f24e5c4282c6fcda832b7b2`)
 * **Vanilla Bug (`2.1.7b`):** Both playable versions of *Animate Dead* only carry the `Evil` descriptor on their `SpellDescriptorComponent` and omit `Summoning`, preventing summon-enhancing items and effects (such as the *Ring of Enhanced Summons*) from applying to the raised undead.
 * **Fix:** Adds `SpellDescriptor.Summoning` to the existing `SpellDescriptorComponent` on both blueprints at load time (`Evil` -> `Summoning, Evil`). No custom GUIDs are added (save-safe).
-
 ---
-
 ### Archery Bracers — Competence Bonus Type on Bow Attack Rolls
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**
@@ -61,9 +57,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * Intercepts `WeaponGroupAttackBonus.OnEventAboutToTrigger` via a Harmony Prefix **only** when `Descriptor != ModifierDescriptor.None` (leaving untyped features such as Fighter's *Weapon Training* completely untouched).
   * Applies the attack bonus as a typed temporary modifier on `evt.Initiator.Stats.AdditionalAttackBonus`, allowing the engine's native stacking rules to suppress lower `Competence` bonuses automatically.
   * Tracks pending typed modifiers per rule instance via a `ConditionalWeakTable` and pairs Prefix/Finalizer patches on both overloads of `StatModifiersBreakdown.AddAttackRule` so the `[Competence]` bonus and item name display accurately in both the inventory tooltip and the combat log without leaking modifiers.
-
 ---
-
 ### Archery Bracers — Explicit Bow Proficiency in Item Descriptions
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Items & Blueprints:**
@@ -72,65 +66,49 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Bracers of the Ruby Phoenix Champion* — `RubyPhoenixItem` (`34682af5f1b1a814bb174077dc3b4ee2`)
 * **Vanilla Issue (`2.1.7b`):** All three bracers grant proficiency with longbows and shortbows while equipped, but none of their in-game descriptions mention it.
 * **Fix:** Adds a Harmony Getter Postfix on `BlueprintItem.Description` that appends *"They also grant proficiency with longbows and shortbows."* for these three GUIDs when enabled.
-
 ---
-
 ### Armored Hulk (Armored Swiftness & Improved Armored Swiftness) — Improper +15 Stacking and Missing Speed Cap
 * **Category:** Runtime Fixes *(restart required)*
 * **Affected Blueprints / Methods:** `ArmoredHulkArmoredSwiftness` (`f95f4f3a10917114c82bcbebc4d0fd36`), `ArmoredHulkImprovedArmoredSwiftness` (`0db9a2b013e8fc6409611c2a16ae56bc`), `SpeedBonusInArmorCategory.CheckArmor`, `ItemEntityArmor.RecalculateStats`
 * **Vanilla Bug (`2.1.7b`):** `ArmoredHulkArchetype` grants `ArmoredHulkArmoredSwiftness` (`+5` speed in medium/heavy armor) at level 2 and `ArmoredHulkImprovedArmoredSwiftness` (`+10` speed in medium/heavy armor) at level 5 without removing the level 2 feature. Because both components use `ModifierDescriptor.None`, they stack into a `+15` speed bonus at level 5+, allowing a 30 ft character in medium or heavy armor (`-10` penalty) to move at 35 ft — faster than while unarmored. Furthermore, neither component enforces the tabletop/description cap (*"to a maximum of her speed"*), so characters immune to armor speed penalties (Dwarves with *Slow and Steady*, multiclassed Fighters with *Armor Training*) or Small races (`-5` penalty) gain excess speed above their base speed.
 * **Fix:** Patches `SpeedBonusInArmorCategory` exclusively for Armored Hulk's two swiftness features so `Armored Swiftness` is suppressed while `Improved Armored Swiftness` is active, and caps the applied speed bonus to the unit's actual armor speed penalty (`0` when immune via *Slow and Steady* or *Armor Training*, `5` when racial speed is below 30, `10` otherwise), automatically refreshing on `ItemEntityArmor.RecalculateStats`.
-
 ---
-
 ### Artifice Domain (Aura of Efficiency: Damage Resistance) — Incorrect DR Scaling
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `ArtificeDomainGreaterEffect` (`9d4a139cb5605fa409b1be3ad6e87ba9`)
 * **Vanilla Bug (`2.1.7b`):** While `ArtificeDomainBaseAura` defines the intended `ContextRankConfig` (`DelayedStartPlusDivStep`, `m_StartLevel = 8`, `m_StepLevel = 3`), the applied buff `ArtificeDomainGreaterEffect` — where `AddDamageResistancePhysical` actually reads its rank — uses `DivStep` (`m_StartLevel = 0`, `m_StepLevel = 3`). As a result, allies receive `Level / 3` DR (DR `2/—` at level 8, `3/—` at level 9, up to `6/—` at level 18) instead of the documented progression (`1/—` at level 8, `+1/—` every 3 levels beyond 8th: `1/2/3/4/5` at levels `8/11/14/17/20`).
 * **Fix:** Updates `ArtificeDomainGreaterEffect`'s `ContextRankConfig` to `DelayedStartPlusDivStep` (`m_StartLevel = 8`, `m_StepLevel = 3`, `m_UseMin = true`, `m_Min = 1`).
-
 ---
-
 ### Artifice Domain (Ecclesitheurge) — Missing Domain Spells When Not Primary/Secondary
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `ArtificeDomainAllowed` (`9656b1c7214180f4b9a6ab56f83b92fb`)
 * **Vanilla Bug (`2.1.7b`):** Out of all 33 `*DomainAllowed` blueprints in the game, 32 include an `AddSpecialSpellListForArchetype` component granting their domain spell list to `EcclesitheurgeArchetype`. `ArtificeDomainAllowed` is the only one missing this component, preventing Ecclesitheurges whose deity grants the Artifice Domain from preparing its spells unless they select Artifice as their primary or secondary domain.
 * **Fix:** Adds `AddSpecialSpellListForArchetype` (`CharacterClass = ClericClass`, `SpellList = ArtificeDomainSpellList`, `Archetype = EcclesitheurgeArchetype`) to `ArtificeDomainAllowed`.
-
 ---
-
 ### Asmodeus — Missing Favored Weapon Proficiency & Ambiguous Description
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `AsmodeusFeature` (`a3a5ccc9c670e6f4ca4a686d23b89900`)
 * **Vanilla Bug (`2.1.7b`):** `AsmodeusFeature` has no weapon proficiency component (unlike other deities such as `ToragFeature`), leaving Ecclesitheurges who worship Asmodeus (and lack Simple Weapon Proficiency) without proficiency in their deity's favored weapon. Additionally, its description lists `"Favored Weapon: Mace"`, even though *Pathfinder: Kingmaker* only has `Light Mace` and `Heavy Mace` weapon categories.
 * **Fix:** Adds `AddProficiencies` (`WeaponCategory.HeavyMace`, `WeaponCategory.LightMace`) directly to `AsmodeusFeature` and updates its localized description text from `"Favored Weapon: Mace"` to `"Favored Weapon: Heavy Mace, Light Mace"`.
-
 ---
-
 ### 21. Black Salt — Broken On-Hit Ability Score Damage
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `BlackSaltEnchantment` (`d686790990d66394b937f0a1ad536682`) on `BlackSaltItem` (`0719364187329ce43abff3c214587df7`)
 * **Vanilla Bug (`2.1.7b`):** `BlackSaltEnchantment`'s `AddInitiatorAttackRollTrigger` uses `BuffActionAddStatBonus` inside all 6 `ContextActionRandomize` branches. Because `BuffActionAddStatBonus` only functions inside a buff context, the weapon's on-hit ability score damage never triggers. Additionally, the `N = 8` fallback `ContextConditionStatValue` in the Dexterity branch has `Stat = StatType.Unknown` instead of `StatType.Dexterity`.
 * **Fix:** Replaces `BuffActionAddStatBonus` with `ContextActionDealDamage` (`AbilityDamage`, `Drain = false`, dealing 2 damage if the rolled ability is `>= 9` or 1 damage if `== 8`, never reducing any score below 7) across all 6 ability score branches, and fixes the Dexterity `N = 8` condition to check `StatType.Dexterity`.
-
 ---
-
 ### Bloodthirst — Evil Alignment Restriction
 * **Category:** Item Fixes *(game restart required)*
 * **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
 * **Vanilla Bug (`2.1.7b`):** The item's `EquipmentRestrictionAlignment` component is configured as `Alignment = Good, Not = True`, which blocks Good characters but allows Neutral characters to equip a weapon meant for Evil characters only.
 * **Fix:** Patches the item's `EquipmentRestrictionAlignment` component during `LibraryScriptableObject.LoadDictionary` to set `Alignment = Evil` and `Not = False`, restricting the weapon strictly to Evil characters.
-
 ---
-
 ### Charge — Target Field Displays "0 feet" Instead of Double Normal Speed
 * **Category:** Immediate Fixes *(no restart required)*
 * **Affected Method / Blueprint:** `BlueprintAbility.GetTarget()` — affects `ChargeAbility` (`c78506dd0e14f7c45a599990e4e65038`) and any other `AbilityRange.DoubleMove` ability
 * **Vanilla Bug (`2.1.7b`):** `ChargeAbility` uses `Range = AbilityRange.DoubleMove` with `CustomRange = 0 ft.`. Because `LocalizedTexts.Instance.AbilityTargetRanges` has no entry for `AbilityRange.DoubleMove`, `BlueprintAbility.GetTarget()` falls back to the `WithinCustomRange` branch using `GetRange(false)`, which evaluates to `0 feet` without a caster context (`"One enemy creature within 0 feet."`).
 * **Fix:** Adds a Harmony postfix on `BlueprintAbility.GetTarget()` that replaces the fallback `WithinCustomRange` text (`"within 0 feet"`) with `"within double your normal speed"` whenever `Range == AbilityRange.DoubleMove`.
-
 ---
-
 ### Create Undead — Missing `Summoning` Spell Descriptor
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprints:**
@@ -139,33 +117,25 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Create Undead (Guardian Armor)* — `CreateUndeadLivingArmor` (`43a1ea314c59c4a4eb2c193a1e17b805`)
 * **Vanilla Bug (`2.1.7b`):** The base *Create Undead* spell and both of its variants only carry the `Evil` descriptor and omit `Summoning`, preventing summon-enhancing items and effects (such as the *Ring of Enhanced Summons*) from applying to the summoned undead.
 * **Fix:** Adds `SpellDescriptor.Summoning` to the existing `SpellDescriptorComponent` on the base spell and both variants at load time (`Evil` -> `Summoning, Evil`). No custom GUIDs are added (save-safe).
-
 ---
-
 ### Darkness Domain (Moonfire) — Missing Bonus Damage Against Lycanthropes
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `DarknessDomainGreaterAbility` (`31acd268039966940872c916782ae018`)
 * **Vanilla Bug (`2.1.7b`):** `DarknessDomainGreaterAbility`'s `AbilityEffectRunAction` only contains a single `ContextActionDealDamage` dealing `1d8` per 2 class levels to all targets, without checking whether the target is a lycanthrope. As a result, the documented `1d10` per class level damage against lycanthropes is never applied.
 * **Fix:** Wraps the damage action in a `Conditional` checking `ContextConditionHasFact` for `LycanthropeType` (`9a122a03b2548d94ba90546083d999c0`), dealing `1d10` per class level (using the existing `Default` `ClassLevel` rank) to lycanthropes and keeping the standard `1d8` per 2 class levels for all other targets.
-
 ---
-
 ### Daze — Missing 1-Minute Immunity
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `Daze` (`55f14bc84d7c85446b07a1b5dd6b2b4c`)
 * **Vanilla Bug (`2.1.7b`):** `Daze`'s `AbilityEffectRunAction` applies `DazeBuff` (`9934fedff1b14994ea90205d189c8759`) for 1 round on a failed Will save, but never grants or checks the 1-minute immunity stated in its description ("After a creature has been dazed by this spell, it is immune to the effects of this spell for 1 minute"), allowing targets to be chain-dazed indefinitely.
 * **Fix:** Registers a dedicated `StolenLandsFixes_DazeImmunityBuff` (`a7f3c81e4b2d49a18e5c6f0d12349b71`) applied for 1 minute (`IsNotDispelable = true`) alongside `DazeBuff` on a failed save, adds an inverted `AbilityTargetHasFact` check to prevent targeting immune creatures, and wraps the `AbilityEffectRunAction` in a `ContextConditionHasBuff` (`Not = true`) guard against simultaneous casts in the same round.
-
 ---
-
 ### Divine Intervention — Erroneous Increased Reach
 * **Category:** Blueprint Fixes *(restart required)*
 * **Affected Blueprint:** `DivineInterventionScimitarItem` (`8df12b4e95fee2846a4c78b1bb2faa50`)
 * **Vanilla Bug (`2.1.7b`):** `DivineInterventionScimitarItem` (+4 holy flaming scimitar) erroneously includes the `TheDeceiverReach1` (`ba74409f08836e34fbdc1c29e44478c9`) enchantment belonging to another item, which grants an unintended `+5` enhancement bonus to `Reach` via `AddStatBonusEquipment`.
 * **Fix:** Removes `TheDeceiverReach1` (`ba74409f08836e34fbdc1c29e44478c9`) from `DivineInterventionScimitarItem`'s `m_Enchantments` array, restoring standard scimitar reach.
-
 ---
-
 ### Durance — Mistaken "Deterrence" Weapon Quality Name
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Item & Blueprints:**
@@ -174,33 +144,31 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * `DuranceFeature` (`f2e4e8803d5219745b56f3922b4d7b17`)
 * **Vanilla Bug (`2.1.7b`):** `DuranceEnchantment` mistakenly uses the display name `Deterrence` in the weapon's *Qualities* section, even though its actual effect (`DuranceFeature`) grants immunity to the *Shaken* and *Sickened* conditions rather than the *Deterrence* weapon trait.
 * **Fix:** Adds a Harmony Getter Postfix on `BlueprintItemEnchantment.Name` to rename `DuranceEnchantment` from `"Deterrence"` to `"Durance"` when enabled.
-
 ---
-
 ### Immunity to Compulsions (Arcane Rank V) — Blocks Allied Compulsion Effects
 * **Category:** Item, Class, Spell & Kingdom Fixes *(game restart required)*
 * **Affected Blueprint:** *Immunity to Compulsions* — `ArcRank5-ImmunitytoCompulsions` (`868a0ad22d7fa4d4480deb50a9dca681`, applied via `ArcRank5-ImmunitytoCompulsionsKingdomBuff` / `4d50c92e5d6dc1849a853c8b32b95cca`)
 * **Vanilla Bug (`2.1.7b`):** The party-wide buff granted by the Arcane Rank V kingdom project applies `BuffDescriptorImmunity` and `SpellImmunityToSpellDescriptor` for `SpellDescriptor.Compulsion` with no caster filter (`IgnoreFeature = null`, `CasterIgnoreImmunityFact = null`). While fighting in claimed regions, this inadvertently makes party members immune to beneficial allied compulsion spells (such as *Blessing of Luck and Resolve*, *Heroism*, *Good Hope*, and *Rage*).
 * **Fix:** Assigns `ArcRank5-ImmunitytoCompulsions` as `IgnoreFeature` on `BuffDescriptorImmunity` and `CasterIgnoreImmunityFact` on `SpellImmunityToSpellDescriptor` at load time, paired with targeted Harmony patches on `BuffDescriptorImmunity.OnEventAboutToTrigger` and `UnitPartSpellResistance.SpellImmunity.CanApply` so all compulsion effects cast by allies (including allied summons and NPCs without the kingdom buff) bypass this specific immunity while enemy compulsions remain blocked. No custom GUIDs are added (save-safe).
-
 ---
-
 ### Magus (Spell Combat) — Full-Round Spells and Failed Non-Standard Spells Trigger Spell Combat
 * **Category:** Runtime Fixes *(no restart required)*
 * **Affected Methods:** `Kingmaker.Controllers.MagusController.HandleUnitCommandDidAct`, `Kingmaker.Controllers.MagusController.HandleUnitCommandDidEnd`
 * **Vanilla Bug (`2.1.7b`):** Spell Combat is supposed to work only with Magus spells that have a casting time of 1 standard action. However, `HandleUnitCommandDidAct` checks only `unitUseAbility.Type == UnitCommand.CommandType.Standard` without checking `!unitUseAbility.Spell.RequireFullRoundAction`, allowing full-round spells (such as spontaneous metamagic spells cast by an Eldritch Scion) to open a Spell Combat window. In addition, `HandleUnitCommandDidEnd` updates `LastCastedMagusSpellTime` and `LastSpellCombatOpportunityTime` on `ResultType.Fail` without checking the action type at all, so failed Swift (e.g., *Quickened*), Free, Move, or Full-Round spells falsely trigger Spell Combat and apply the `-2` attack penalty (`MagusSpellCombatBuff`) to the next attack.
 * **Fix:** Restores `UnitPartMagus.LastSpellCombatOpportunityTime` in `HandleUnitCommandDidAct` when `RequireFullRoundAction` is true (blocking Spell Combat while keeping Spellstrike delivery intact), and skips `HandleUnitCommandDidEnd` for failed `UnitUseAbility` commands that are non-Standard or Full-Round.
-
 ---
-
 ### Magus (Spellstrike) — Free Extra Weapon Attack Granted on Failed Touch Spells
 * **Category:** Runtime Fixes *(no restart required)*
 * **Affected Methods:** `Kingmaker.Controllers.MagusController.HandleUnitCommandDidAct` (invoked by `UnitCommand.Tick`)
 * **Vanilla Bug (`2.1.7b`):** `UnitCommand.Tick` unconditionally raises `IUnitCommandActHandler.HandleUnitCommandDidAct` immediately after `OnAction()`, even when `OnAction()` returns `UnitCommand.ResultType.Fail` (such as Arcane Spell Failure, a failed concentration check, or a failed Use Magic Device check with Wand Wielder). Because `MagusController.HandleUnitCommandDidAct` never checks `command.Result`, failing to cast a standard-action touch spell (`StickyTouch`) with Spellstrike active still applies `MagusSpellStrikeBuff`, granting a free extra weapon attack at highest BAB with no spell charge held.
 * **Fix:** Patches `MagusController.HandleUnitCommandDidAct` to remove `MagusSpellStrikeBuff` if it was newly applied by a `UnitUseAbility` command whose `Result` is `UnitCommand.ResultType.Fail`.
-
 ---
-
+### Stag Helmet — Untyped Attack Bonus Instead of Insight
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `StagHelmetFeature` (`32c73d4df6c4f4746a748bc1f140d629`)
+* **Vanilla Bug (`2.1.7b`):** `StagHelmetItem` (`7437f12e61554634595e36fdbf804bbc`) grants `StagHelmetFeature`, which uses `FlankedAttackBonus` (`evt.AddBonus(...)` with no `ModifierDescriptor`). As a result, its `+1` attack bonus against flanked and flat-footed targets is applied as untyped (`Other`) instead of `Insight`, allowing it to stack with other Insight attack bonuses.
+* **Fix:** Replaces `FlankedAttackBonus` on `StagHelmetFeature` with a dedicated `StagHelmetInsightAttackBonus` (`RuleInitiatorLogicComponent<RuleAttackRoll>`) that applies a temporary `ModifierDescriptor.Insight` modifier to `AdditionalAttackBonus` via `evt.AddTemporaryModifier`, and copies `StagHelmetItem`'s localized display name onto `StagHelmetFeature` so the combat log clearly displays `Insight: +1 [Stag Helmet]`.
+---
 ### Stalwart Defender (Increased Damage Reduction) — Active Outside Defensive Stance
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Class & Blueprints:**
@@ -208,9 +176,13 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Defensive Stance* — `DefensiveStanceBuff` (`3dccdf27a8209af478ac71cded18a271`)
 * **Vanilla Bug (`2.1.7b`):** `IncreasedDamageReductionDefensivePower` attaches `AddDamageResistancePhysical` and `ContextRankConfig` directly to the passive `BlueprintFeature`, causing the extra DR (`+1/—` per rank, up to `+2/—`) to remain permanently active even when the character is not in *Defensive Stance*.
 * **Fix:** Adds runtime Harmony Postfixes on `AddDamageResistanceBase.GetValue`, `UnitDescriptionHelper.ExctractDamageReduction`, and `UnitDescriptionHelper.ExtractDamageReductions` so the bonus DR applies in combat and displays on the character sheet only while `DefensiveStanceBuff` is active.
-
 ---
-
+### Sun Domain (Nimbus of Light) — Missing DC Calculation (Flat DC 11)
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `SunDomainGreaterAura` (`cfe8c5683c759f047a56a4b5e77ac93f`)
+* **Vanilla Bug (`2.1.7b`):** `SunDomainGreaterAura` (and its parent buff/ability) has no `ContextAbilityParamsCalculator` component. Without it, the Fortitude saving throw against the aura's Blindness effect falls back to a flat base DC of `11` regardless of the caster's class level or Wisdom modifier.
+* **Fix:** Adds a custom `ContextAbilityParamsCalculator` (`NimbusOfLightParamsCalculator`) to `SunDomainGreaterAura` that computes the ability parameters using `StatType.Wisdom` and the combined `ClericClass` + `InquisitorClass` level (`10 + 1/2 class level + Wisdom modifier`).
+---
 ### Stalwart Defender (Internal Fortitude) — Active Outside Defensive Stance
 * **Category:** Item & Class Fixes *(game restart required)*
 * **Affected Class & Blueprints:**
@@ -219,23 +191,12 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * *Internal Fortitude (Buff)* — `InternalFortitudeRageBuff` (`21ff8159995fe194b81d89b1c83f33a3`)
 * **Vanilla Bug (`2.1.7b`):** `InternalFortitudeDefensivePower` places its two `AddConditionImmunity` components (*Sickened* and *Nauseated*) directly on the passive `BlueprintFeature`, granting permanent immunity instead of restricting it to *Defensive Stance*.
 * * **Fix:** Removes the two passive `AddConditionImmunity` components at blueprint load time, applies/removes the vanilla `InternalFortitudeRageBuff` via Harmony Postfixes on `Fact.TurnOn` and `Fact.Deactivate` whenever `DefensiveStanceBuff` starts or ends (no custom GUIDs added; save-safe), and updates the ability's description via `BlueprintUnitFact.Description` to clarify that the immunities only apply while in a defensive stance.
-
 ---
-
 ### Tactical Leader — Swift Tactician Duration Formula
 * **Category:** Item, Class & Spell Fixes *(game restart required)*
 * **Affected Blueprint:** *Swift Tactician* — `TacticalLeaderFeatShareAbility` (`f1c8ec6179505714083ed9bd47599268`)
 * **Vanilla Bug (`2.1.7b`):** The ability's description states that allies retain shared teamwork feats for **3 rounds + 1 round per 2 Inquisitor levels** (`3 + floor(level / 2)`). However, its `ContextRankConfig` is configured with `m_Progression = StartPlusDivStep`, `m_StartLevel = -1`, and `m_StepLevel = 2`, which evaluates `1 + floor((level + 1) / 2)`. This makes the buff last **1 round less at odd levels** and **2 rounds less at even levels** (e.g., 3 rounds / 18s instead of 5 rounds / 30s at level 4, and 11 rounds instead of 13 rounds at level 20).
 * **Fix:** Updates the ability's `ContextRankConfig` at load time to `m_Progression = Div2PlusStep`, `m_StartLevel = 0`, and `m_StepLevel = 3` (`floor(level / 2) + 3`), matching the documented duration at every Inquisitor level. No custom GUIDs are added (save-safe).
-
----
-
-### Sun Domain (Nimbus of Light) — Missing DC Calculation (Flat DC 11)
-* **Category:** Blueprint Fixes *(restart required)*
-* **Affected Blueprint:** `SunDomainGreaterAura` (`cfe8c5683c759f047a56a4b5e77ac93f`)
-* **Vanilla Bug (`2.1.7b`):** `SunDomainGreaterAura` (and its parent buff/ability) has no `ContextAbilityParamsCalculator` component. Without it, the Fortitude saving throw against the aura's Blindness effect falls back to a flat base DC of `11` regardless of the caster's class level or Wisdom modifier.
-* **Fix:** Adds a custom `ContextAbilityParamsCalculator` (`NimbusOfLightParamsCalculator`) to `SunDomainGreaterAura` that computes the ability parameters using `StatType.Wisdom` and the combined `ClericClass` + `InquisitorClass` level (`10 + 1/2 class level + Wisdom modifier`).
-
 ---
 
 ## Quality of Life
@@ -247,9 +208,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * Controller UI: `CharGenClassPhaseVM.CreateClassListSelector`, `CharGenClassPhaseVM.CreateClassSequentionalSelector`
 * **Vanilla Behavior (`2.1.7b`):** While base classes are listed alphabetically in Character Creation and Level-Up, prestige classes appear in an arbitrary order (*Arcane Trickster*, *Stalwart Defender*, *Eldritch Knight*, *Dragon Disciple*, *Mystic Theurge*, *Duelist*, *Aldori Swordlord*).
 * **Improvement:** Sorts a UI-only copy of the class list alphabetically within each group—keeping base classes above prestige classes—for both PC and controller interfaces (including modded classes). `ProgressionRoot.CharacterClasses` is never permanently mutated, preserving index-based lookups such as *Beneath the Stolen Lands* boons.
-
 ---
-
 ### Race List — Alphabetical Sorting (PC & Controller UI)
 * **Category:** Quality of Life *(opt-out; active immediately)*
 * **Affected UI Methods:**
@@ -257,7 +216,6 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
   * Controller UI: `CharGenRacePhaseVM` constructor, `CharGenRacePhaseVM.GetRaceSelectorVm`, `CharGenRacePhaseVM.SelectRace`
 * **Vanilla Behavior (`2.1.7b`):** Playable races are listed in a non-alphabetical order in Character Creation (*Human*, *Elf*, *Dwarf*, *Gnome*, *Halfling*, *Half-Elf*, *Half-Orc*, *Aasimar*, *Tiefling*).
 * **Improvement:** Sorts a UI-only copy of playable races alphabetically (*Aasimar* through *Tiefling*, including modded races) for both PC and controller interfaces. Available DLC races are kept grouped first so controller index lookups remain aligned, and `ProgressionRoot.CharacterRaces` is never permanently mutated—preserving vanilla engine lookups such as `UnitCustomizationVariation.Default` and `UnitEntityView.GetSpeedAnimationCoeff`.
-
 ---
 
 ## Configuration (`Ctrl + F10`)
@@ -285,10 +243,11 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Magus (Spell Combat): ignore full-round spells and failed swift/free/move spells** | Prevents full-round spells and failed Swift/Free/Move/Full-Round spells from opening a Spell Combat window or applying its `-2` attack penalty | Yes |
 | **Magus (Spellstrike): do not grant a free extra attack when spellcasting fails** | Prevents failed touch spells (e.g., Arcane Spell Failure or failed concentration) from granting `MagusSpellStrikeBuff`'s extra weapon attack | Yes |
 | **Race List: sort playable races alphabetically (PC & controller UI)** | Sorts playable races alphabetically in Character Creation | No *(reload if UI was already opened)* |
+| **Stag Helmet: apply +1 attack bonus against flanked/flat-footed targets as Insight instead of untyped** | Replaces `FlankedAttackBonus` on `StagHelmetFeature` with a typed `Insight` attack bonus (`Insight: +1 [Stag Helmet]`) | Yes |
 | **Stalwart Defender (Increased Damage Reduction): apply bonus DR only during Defensive Stance** | Restricts the extra DR from *Increased Damage Reduction* (`+1/—` per rank) to active *Defensive Stance* in both combat and the character sheet | No |
 | **Stalwart Defender (Internal Fortitude): grant Sickened/Nauseated immunity only during Defensive Stance** | Restricts *Sickened* and *Nauseated* immunities from *Internal Fortitude* to active *Defensive Stance* | Yes |
-| **Tactical Leader (Swift Tactician): fix duration formula to 3 + Inquisitor level / 2 rounds** | Fixes *Swift Tactician*'s `ContextRankConfig` progression so shared teamwork feats last `3 + floor(Inquisitor level / 2)` rounds instead of 1–2 rounds less | Yes |
 | **Sun Domain (Nimbus of Light): calculate Blindness Fortitude DC from class level and Wisdom** | Adds missing `ContextAbilityParamsCalculator` to `SunDomainGreaterAura` so the Blindness Fortitude save uses `10 + 1/2 (Cleric + Inquisitor level) + Wisdom` instead of a flat DC 11 | Yes |
+| **Tactical Leader (Swift Tactician): fix duration formula to 3 + Inquisitor level / 2 rounds** | Fixes *Swift Tactician*'s `ContextRankConfig` progression so shared teamwork feats last `3 + floor(Inquisitor level / 2)` rounds instead of 1–2 rounds less | Yes |
 | **Enable verbose logging in the UMM console** | Outputs diagnostic information in the Unity Mod Manager log | No |
 
 ---

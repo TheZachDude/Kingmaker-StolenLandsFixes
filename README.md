@@ -83,6 +83,22 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Artifice Domain (Aura of Efficiency: Damage Resistance) — Incorrect DR Scaling
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `ArtificeDomainGreaterEffect` (`9d4a139cb5605fa409b1be3ad6e87ba9`)
+* **Vanilla Bug (`2.1.7b`):** While `ArtificeDomainBaseAura` defines the intended `ContextRankConfig` (`DelayedStartPlusDivStep`, `m_StartLevel = 8`, `m_StepLevel = 3`), the applied buff `ArtificeDomainGreaterEffect` — where `AddDamageResistancePhysical` actually reads its rank — uses `DivStep` (`m_StartLevel = 0`, `m_StepLevel = 3`). As a result, allies receive `Level / 3` DR (DR `2/—` at level 8, `3/—` at level 9, up to `6/—` at level 18) instead of the documented progression (`1/—` at level 8, `+1/—` every 3 levels beyond 8th: `1/2/3/4/5` at levels `8/11/14/17/20`).
+* **Fix:** Updates `ArtificeDomainGreaterEffect`'s `ContextRankConfig` to `DelayedStartPlusDivStep` (`m_StartLevel = 8`, `m_StepLevel = 3`, `m_UseMin = true`, `m_Min = 1`).
+
+---
+
+### Artifice Domain (Ecclesitheurge) — Missing Domain Spells When Not Primary/Secondary
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `ArtificeDomainAllowed` (`9656b1c7214180f4b9a6ab56f83b92fb`)
+* **Vanilla Bug (`2.1.7b`):** Out of all 33 `*DomainAllowed` blueprints in the game, 32 include an `AddSpecialSpellListForArchetype` component granting their domain spell list to `EcclesitheurgeArchetype`. `ArtificeDomainAllowed` is the only one missing this component, preventing Ecclesitheurges whose deity grants the Artifice Domain from preparing its spells unless they select Artifice as their primary or secondary domain.
+* **Fix:** Adds `AddSpecialSpellListForArchetype` (`CharacterClass = ClericClass`, `SpellList = ArtificeDomainSpellList`, `Archetype = EcclesitheurgeArchetype`) to `ArtificeDomainAllowed`.
+
+---
+
 ### Bloodthirst — Evil Alignment Restriction
 * **Category:** Item Fixes *(game restart required)*
 * **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
@@ -193,6 +209,8 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Amethyst Ring: fix mistaken 'Garnet Ring' display name** | Corrects the mislabeled `"Garnet Ring"` display name on `AmethystEncrustedRing` to `"Amethyst Ring"` Disabled by default | No |
 | **Animate Dead: add missing Summoning descriptor (standard & Jaethal)** | Adds the `Summoning` spell descriptor to *Animate Dead* and Jaethal's variant so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
 | **Armored Hulk (Armored Swiftness): prevent +5/+10 stacking and cap bonus at armor speed penalty** | Prevents Armored Swiftness (+5) and Improved Armored Swiftness (+10) from stacking into +15 and caps the bonus at the actual armor speed penalty | Yes |
+| **Artifice Domain (Aura of Efficiency): fix DR scaling (1/- at lv 8, +1/- every 3 levels)** | Fixes `ArtificeDomainGreaterEffect` DR progression from `Level / 3` to `1/-` at level 8, `+1/-` every 3 levels beyond 8th | Yes |
+| **Artifice Domain (Ecclesitheurge): grant Artifice domain spells when not chosen as primary or secondary domain** | Restores missing `AddSpecialSpellListForArchetype` on `ArtificeDomainAllowed` for Ecclesitheurge | Yes |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |

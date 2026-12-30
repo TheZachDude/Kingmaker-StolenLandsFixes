@@ -180,6 +180,16 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Vanilla Bug (`2.1.7b`):** The ability's description states that allies retain shared teamwork feats for **3 rounds + 1 round per 2 Inquisitor levels** (`3 + floor(level / 2)`). However, its `ContextRankConfig` is configured with `m_Progression = StartPlusDivStep`, `m_StartLevel = -1`, and `m_StepLevel = 2`, which evaluates `1 + floor((level + 1) / 2)`. This makes the buff last **1 round less at odd levels** and **2 rounds less at even levels** (e.g., 3 rounds / 18s instead of 5 rounds / 30s at level 4, and 11 rounds instead of 13 rounds at level 20).
 * **Fix:** Updates the ability's `ContextRankConfig` at load time to `m_Progression = Div2PlusStep`, `m_StartLevel = 0`, and `m_StepLevel = 3` (`floor(level / 2) + 3`), matching the documented duration at every Inquisitor level. No custom GUIDs are added (save-safe).
 
+---
+
+### Sun Domain (Nimbus of Light) — Missing DC Calculation (Flat DC 11)
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `SunDomainGreaterAura` (`cfe8c5683c759f047a56a4b5e77ac93f`)
+* **Vanilla Bug (`2.1.7b`):** `SunDomainGreaterAura` (and its parent buff/ability) has no `ContextAbilityParamsCalculator` component. Without it, the Fortitude saving throw against the aura's Blindness effect falls back to a flat base DC of `11` regardless of the caster's class level or Wisdom modifier.
+* **Fix:** Adds a custom `ContextAbilityParamsCalculator` (`NimbusOfLightParamsCalculator`) to `SunDomainGreaterAura` that computes the ability parameters using `StatType.Wisdom` and the combined `ClericClass` + `InquisitorClass` level (`10 + 1/2 class level + Wisdom modifier`).
+
+---
+
 ## Quality of Life
 
 ### Class List — Alphabetical Sorting (PC & Controller UI)
@@ -224,6 +234,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Stalwart Defender (Increased Damage Reduction): apply bonus DR only during Defensive Stance** | Restricts the extra DR from *Increased Damage Reduction* (`+1/—` per rank) to active *Defensive Stance* in both combat and the character sheet | No |
 | **Stalwart Defender (Internal Fortitude): grant Sickened/Nauseated immunity only during Defensive Stance** | Restricts *Sickened* and *Nauseated* immunities from *Internal Fortitude* to active *Defensive Stance* | Yes |
 | **Tactical Leader (Swift Tactician): fix duration formula to 3 + Inquisitor level / 2 rounds** | Fixes *Swift Tactician*'s `ContextRankConfig` progression so shared teamwork feats last `3 + floor(Inquisitor level / 2)` rounds instead of 1–2 rounds less | Yes |
+| **Sun Domain (Nimbus of Light): calculate Blindness Fortitude DC from class level and Wisdom** | Adds missing `ContextAbilityParamsCalculator` to `SunDomainGreaterAura` so the Blindness Fortitude save uses `10 + 1/2 (Cleric + Inquisitor level) + Wisdom` instead of a flat DC 11 | Yes |
 | **Enable verbose logging in the UMM console** | Outputs diagnostic information in the Unity Mod Manager log | No |
 
 ---

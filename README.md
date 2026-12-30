@@ -107,6 +107,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### 21. Black Salt — Broken On-Hit Ability Score Damage
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `BlackSaltEnchantment` (`d686790990d66394b937f0a1ad536682`) on `BlackSaltItem` (`0719364187329ce43abff3c214587df7`)
+* **Vanilla Bug (`2.1.7b`):** `BlackSaltEnchantment`'s `AddInitiatorAttackRollTrigger` uses `BuffActionAddStatBonus` inside all 6 `ContextActionRandomize` branches. Because `BuffActionAddStatBonus` only functions inside a buff context, the weapon's on-hit ability score damage never triggers. Additionally, the `N = 8` fallback `ContextConditionStatValue` in the Dexterity branch has `Stat = StatType.Unknown` instead of `StatType.Dexterity`.
+* **Fix:** Replaces `BuffActionAddStatBonus` with `ContextActionDealDamage` (`AbilityDamage`, `Drain = false`, dealing 2 damage if the rolled ability is `>= 9` or 1 damage if `== 8`, never reducing any score below 7) across all 6 ability score branches, and fixes the Dexterity `N = 8` condition to check `StatType.Dexterity`.
+
+---
+
 ### Bloodthirst — Evil Alignment Restriction
 * **Category:** Item Fixes *(game restart required)*
 * **Affected Item:** *Bloodthirst* (`BlueprintItemWeapon`)
@@ -246,6 +254,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Artifice Domain (Aura of Efficiency): fix DR scaling (1/- at lv 8, +1/- every 3 levels)** | Fixes `ArtificeDomainGreaterEffect` DR progression from `Level / 3` to `1/-` at level 8, `+1/-` every 3 levels beyond 8th | Yes |
 | **Artifice Domain (Ecclesitheurge): grant Artifice domain spells when not chosen as primary or secondary domain** | Restores missing `AddSpecialSpellListForArchetype` on `ArtificeDomainAllowed` for Ecclesitheurge | Yes |
 | **Asmodeus: grant Heavy Mace & Light Mace proficiencies and fix favored weapon description** | Adds `HeavyMace` and `LightMace` proficiencies to `AsmodeusFeature` and updates its description from `Mace` to `Heavy Mace, Light Mace` | Yes |
+| **Black Salt: fix on-hit ability score damage (replace broken BuffActionAddStatBonus)** | Replaces `BuffActionAddStatBonus` with `ContextActionDealDamage` (`AbilityDamage`) on `BlackSaltEnchantment` and fixes the Dexterity `N = 8` stat condition | Yes |
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Charge: fix Target tooltip displaying '0 feet' instead of 'double your normal speed'** | Replaces the broken `0 feet` fallback in `BlueprintAbility.GetTarget()` with `within double your normal speed` for `AbilityRange.DoubleMove` abilities | Yes |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |

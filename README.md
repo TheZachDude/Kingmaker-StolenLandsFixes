@@ -118,6 +118,14 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 
+### Darkness Domain (Moonfire) — Missing Bonus Damage Against Lycanthropes
+* **Category:** Blueprint Fixes *(restart required)*
+* **Affected Blueprint:** `DarknessDomainGreaterAbility` (`31acd268039966940872c916782ae018`)
+* **Vanilla Bug (`2.1.7b`):** `DarknessDomainGreaterAbility`'s `AbilityEffectRunAction` only contains a single `ContextActionDealDamage` dealing `1d8` per 2 class levels to all targets, without checking whether the target is a lycanthrope. As a result, the documented `1d10` per class level damage against lycanthropes is never applied.
+* **Fix:** Wraps the damage action in a `Conditional` checking `ContextConditionHasFact` for `LycanthropeType` (`9a122a03b2548d94ba90546083d999c0`), dealing `1d10` per class level (using the existing `Default` `ClassLevel` rank) to lycanthropes and keeping the standard `1d8` per 2 class levels for all other targets.
+
+---
+
 ### Durance — Mistaken "Deterrence" Weapon Quality Name
 * **Category:** Item & Mechanics Fixes *(active immediately)*
 * **Affected Item & Blueprints:**
@@ -224,6 +232,7 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 | **Bloodthirst: restrict equipment to Evil characters only** | Enforces Evil-only alignment restriction on *Bloodthirst* | Yes |
 | **Class List: sort base and prestige classes alphabetically (PC & controller UI)** | Sorts base classes and prestige classes alphabetically (base above prestige) in Character Creation and Level-Up | No *(reload if UI was already opened)* |
 | **Create Undead: add missing Summoning descriptor (base, Graveknight, Guardian Armor)** | Adds the `Summoning` spell descriptor to *Create Undead* and both variants so summon bonuses (e.g., *Ring of Enhanced Summons*) apply | Yes |
+| **Darkness Domain (Moonfire): deal 1d10 damage per class level against lycanthropes** | Wraps `DarknessDomainGreaterAbility` damage in a `LycanthropeType` check so lycanthropes take `1d10` per class level instead of `1d8` per 2 class levels | Yes |
 | **Durance: rename mistaken 'Deterrence' weapon quality to 'Durance'** | Replaces the misleading `Deterrence` quality label on *Durance* with `Durance` | No |
 | **Immunity to Compulsions (Arcane V): allow compulsion effects cast by allies** | Prevents the Arcane Rank V kingdom buff from blocking compulsion effects cast by allies while keeping full immunity against enemy compulsions | Yes |
 | **Lesser Bracers of Archery / Bracers of Archery / Ruby Phoenix: apply Competence type to bow attack bonus** | Fixes `WeaponGroupAttackBonus` to respect `ModifierDescriptor` and display properly in UI/combat log | No |

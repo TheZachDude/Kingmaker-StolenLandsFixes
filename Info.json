@@ -1,0 +1,12 @@
+{
+  "Id": "StolenLandsFixes",
+  "DisplayName": "Stolen Lands Fixes",
+  "Author": "TheZachDude",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.21.0",
+  "Requirements": [],
+  "AssemblyName": "StolenLandsFixes.dll",
+  "EntryMethod": "StolenLandsFixes.Main.Load",
+  "HomePage": "https://github.com/TheZachDude/Kingmaker-StolenLandsFixes",
+  "NexusHomePage": "https://www.nexusmods.com/profile/TheZachDude/mods?gameId=2607"
+}

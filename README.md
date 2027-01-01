@@ -30,10 +30,11 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 
 ---
 ## Changelog
-* **NPCs & Bosses update:**
-  * Added `BossSlaverFix` for `BossSlaver_QuickenedTrueStrikeAIAction` (*Clashing Rocks* -> *True Strike*)[cite: 13, 21].
-  * Refactored `TartukFix` onto the shared `SpellbookKnownSpellPatch` (`DemandSpellbook`) postfix while preserving *Mirror Image*[cite: 8, 9, 10, 21].
-  * Added `GhostlyGuardCasterFix` to restore *Waves of Exhaustion* (Sorcerer L7) across all three `GhostlyGuardCaster` variants[cite: 19, 20, 21].
+ 
+* Version 1.1.0 **NPCs & Bosses update:**
+  * Added `BossSlaverFix` for `BossSlaver_QuickenedTrueStrikeAIAction` (*Clashing Rocks* -> *True Strike*).
+  * Refactored `TartukFix` onto the shared `SpellbookKnownSpellPatch` (`DemandSpellbook`) postfix while preserving *Mirror Image*.
+  * Added `GhostlyGuardCasterFix` to restore *Waves of Exhaustion* (Sorcerer L7) across all three `GhostlyGuardCaster` variants.
   * Confirmed *Stag Lord* (*Hurricane Bow*) and *Tartuk* (*Blindness* quickened, up to twice per combat) behavior in-game.
 
 

@@ -74,6 +74,9 @@
     <Compile Include="Fixes\Classes\StalwartDefenderFix.cs" />
     <Compile Include="Fixes\Classes\SunDomainFix.cs" />
     <Compile Include="Fixes\Classes\TacticalLeaderFix.cs" />
+    <Compile Include="Fixes\Deities\DeityProficienciesFix.cs" />
+    <Compile Include="Fixes\Deities\GroetusDeityFix.cs" />
+    <Compile Include="Fixes\Diag\DeityScanner.cs" />
     <Compile Include="Fixes\General\ChargeRangeFix.cs" />
     <Compile Include="Fixes\Items\AmethystRingFix.cs" />
     <Compile Include="Fixes\Items\BlackSaltFix.cs" />
@@ -81,8 +84,14 @@
     <Compile Include="Fixes\Items\BracersOfArcheryFix.cs" />
     <Compile Include="Fixes\Items\DivineInterventionFix.cs" />
     <Compile Include="Fixes\Items\DuranceFix.cs" />
+    <Compile Include="Fixes\Items\FrozenCrescentFix.cs" />
     <Compile Include="Fixes\Items\StagHelmetFix.cs" />
     <Compile Include="Fixes\Kingdom\ArcaneProtectionCompulsionsFix.cs" />
+    <Compile Include="Fixes\NPC\BossSlaverFix.cs" />
+    <Compile Include="Fixes\NPC\GhostlyGuardCasterFix.cs" />
+    <Compile Include="Fixes\NPC\SpellbookKnownSpellPatch.cs" />
+    <Compile Include="Fixes\NPC\StagLordFix.cs" />
+    <Compile Include="Fixes\NPC\TartukFix.cs" />
     <Compile Include="Fixes\QualityOfLife\ClassListSortFix.cs" />
     <Compile Include="Fixes\QualityOfLife\RaceListSortFix.cs" />
     <Compile Include="Fixes\Spells\AnimateDeadFix.cs" />
@@ -95,5 +104,6 @@
   <ItemGroup>
     <None Include="Info.json" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

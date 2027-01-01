@@ -21,6 +21,13 @@ namespace StolenLandsFixes
         public bool FixDivineInterventionReach = true;
         public bool FixDazeImmunity = true;
         public bool FixStagHelmetInsightBonus = true;
+        public bool FixStagLordHurricaneBowAI = true;
+        public bool FixTartukBlindnessAI = true;
+        public bool FixBossSlaverTrueStrikeAI = true;
+        public bool FixGhostlyGuardCasterSpellbook = true;
+        public bool UnlockGroetusForDivineCasters = true;
+        public bool FixDeityProficiencies = true;
+        public bool EnableFrozenCrescentFix = true;
 
         // Runtime mechanics / UI fixes (take effect immediately)
         public bool FixAmethystRingName = false;
@@ -31,6 +38,8 @@ namespace StolenLandsFixes
         public bool FixMagusSpellCombatActionType = true;
         public bool FixMagusSpellstrikeOnFailedCast = true;
         public bool FixChargeTooltipRange = true;
+        public bool EnableDiagnosticLogging = false;
+        
 
 
         // Quality of Life

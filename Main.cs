@@ -2,6 +2,7 @@
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Items.Ecnchantments;
 using StolenLandsFixes.Fixes.Classes;
+using StolenLandsFixes.Fixes.Deities;
 using StolenLandsFixes.Fixes.General;
 using StolenLandsFixes.Fixes.Items;
 using StolenLandsFixes.Fixes.Kingdom;
@@ -89,6 +90,7 @@ namespace StolenLandsFixes
         private static ToggleEntry[] _restartFixToggles;
         private static ToggleEntry[] _immediateFixToggles;
         private static ToggleEntry[] _qolToggles;
+        private static ToggleEntry[] _npcFixToggles;
         private static void EnsureToggleListsInitialized()
         {
             if (_restartFixToggles != null)
@@ -185,7 +187,17 @@ namespace StolenLandsFixes
                 " Stag Helmet: apply +1 attack bonus against flanked/flat-footed targets as Insight instead of untyped",
                 () => Settings.FixStagHelmetInsightBonus,
                 v => Settings.FixStagHelmetInsightBonus = v
-            )
+            ),
+                new ToggleEntry(
+                " Groetus Fix: remove Harrim's prerequisite from Groetus to allow divine casters to select him as a deity",
+                () => Settings.UnlockGroetusForDivineCasters,
+                v => Settings.UnlockGroetusForDivineCasters = v
+            ),
+                new ToggleEntry(
+                " Frozen Crescent: replace Furious enchantment with Frost enchantment (requires game restart)",
+                () => Settings.EnableFrozenCrescentFix,
+                v => Settings.EnableFrozenCrescentFix = v
+                )
 
             };
 
@@ -220,7 +232,8 @@ namespace StolenLandsFixes
                 " Charge: fix Target tooltip displaying '0 feet' instead of 'double your normal speed'",
                 () => Settings.FixChargeTooltipRange,
                 v => Settings.FixChargeTooltipRange = v
-                )
+                ),
+               
             };
 
             _qolToggles = new[]
@@ -235,6 +248,29 @@ namespace StolenLandsFixes
                     () => Settings.SortRaceListAlphabetically,
                     v => Settings.SortRaceListAlphabetically = v
                 )
+            };
+            _npcFixToggles = new[]
+{
+            new ToggleEntry(
+                " Stag Lord (Hurricane Bow AI): fix StagLordHurricaneBow casting Aspect of the Falcon instead of Hurricane Bow",
+                () => Settings.FixStagLordHurricaneBowAI,
+                v => Settings.FixStagLordHurricaneBowAI = v
+            ),
+            new ToggleEntry(
+                " EXPERIMENTAL: Fallen Wizard / Slaver Boss (True Strike AI): fix BossSlaver_QuickenedTrueStrikeAIAction casting Clashing Rocks instead of True Strike",
+                () => Settings.FixBossSlaverTrueStrikeAI,
+                v => Settings.FixBossSlaverTrueStrikeAI = v
+            ),
+            new ToggleEntry(
+                " EXPERIMENTAL: Tartuk (Blindness AI): fix TartukBlindnessAiAction casting Fireball instead of Quickened Blindness",
+                () => Settings.FixTartukBlindnessAI,
+                v => Settings.FixTartukBlindnessAI = v
+            ),
+            new ToggleEntry(
+                "Ghostly Guard Casters (Waves of Exhaustion): restore dropped Sorcerer L7 spell in spellbook",
+                () => Settings.FixGhostlyGuardCasterSpellbook,
+                v => Settings.FixGhostlyGuardCasterSpellbook = v
+),
             };
 
             Array.Sort(_qolToggles, (a, b) => string.Compare(a.Label, b.Label, StringComparison.OrdinalIgnoreCase));
@@ -265,12 +301,15 @@ namespace StolenLandsFixes
             GUILayout.Label("<b>Quality of Life</b>");
             DrawSortedToggles(_qolToggles);
 
+            GUILayout.Space(8);
+            GUILayout.Label("<b>NPCs & Bosses (game restart required)</b>");
+            DrawSortedToggles(_npcFixToggles);
+
             GUILayout.Space(10);
             GUILayout.Label("<b>Debugging</b>");
             Settings.EnableDebugLogging = DrawToggle(
                 Settings.EnableDebugLogging,
-                " Enable verbose logging in the UMM console"
-            );
+                " Enable verbose logging in the UMM console");
         }
 
         private static void OnSaveGUI(UnityModManager.ModEntry modEntry)
@@ -331,6 +370,20 @@ namespace StolenLandsFixes
             DazeFix.Apply(__instance);
 
             StagHelmetFix.Apply(__instance);
+
+            Fixes.NPC.StagLordFix.Apply(__instance);
+
+            Fixes.NPC.TartukFix.Apply(__instance);
+
+            Fixes.NPC.BossSlaverFix.Apply(__instance);
+
+            Fixes.NPC.GhostlyGuardCasterFix.Apply(__instance);
+
+            GroetusDeityFix.Apply(__instance);
+
+            Fixes.Items.FrozenCrescentFix.Apply(__instance);
+
+
 
         }
 

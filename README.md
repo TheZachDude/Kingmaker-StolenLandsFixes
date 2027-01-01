@@ -163,11 +163,21 @@ A standalone, modular bug-fix hub for **Pathfinder: Kingmaker (v2.1.7b)** built 
 * **Vanilla Bug (`2.1.7b`):** Quickened AI action pointed to *Clashing Rocks* instead of *True Strike*.
 * **Fix:** Points the quickened action to *True Strike* (`2c38da66e5a599347ac95b3294acbe00`
 ---
+### Frozen Crescent Fix
+* *Restart required*
+* **Vanilla Bug (`2.1.7b`):** The weapon as the furious trait insteand of the cold trait.
+* **Fix:** Frozen Crescent now properly uses the 'Cold' trait instead of the 'Furious' one.
+---
 ### Ghostly Guard Casters - Wave of Exhaustion
 * *Restart required*
 * **Affected Blueprints:** `CR13_GhostlyGuardCaster` (`62c5a582846f17744b2a6cdffbf4731f`), `AcidThemeMiniboss_GhostlyGuardCaster` (`5a17f0d033fa5e94bb9a1eb623de187c`), `NegativeThemeMiniboss_GhostlyGuardCaster` (`5cd5b6dd8b9f5cc40a3ce90b646657f3`)
 * ** Vanilla Bug (`2.1.7b`):** Sorcerer L7 `SelectSpells` overflow (2/1) dropped *Waves of Exhaustion* even though their AI references it.
 * **Fix:** Restores *Waves of Exhaustion* (Sorcerer L7) via the shared `DemandSpellbook` postfix alongside *Plague Storm*.
+---
+### Groetus Fix for PC Clerics and Inquisitors
+* *Restart Required*
+* **Vanilla Bug (`2.1.7b`):** In vanilla, the player cannot create a character with Groetus as a deity. It is unique to Harrim.
+* **Fixes:** Removes the `HarrimFeatureGroetus` prerequisite from `GroetusFeature` so divine casters can select Groetus without Harrim.
 ---
 ### Immunity to Compulsions (Arcane Rank V) — Blocks Allied Compulsion Effects
 * *Restart required*
